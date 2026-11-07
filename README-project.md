@@ -72,13 +72,13 @@ Window metrics are available through `accelerometer_pipeline.metrics.aggregate_a
 
 ## Pipeline and App
 
-`validate-config`, `audit-data`, `nonwear-sensitivity`, `evaluate-validation`, and `export-activity-days` are runnable. Epoch aggregation and activity-day JSON metrics/export are available through `accelerometer_pipeline.features`, `accelerometer_pipeline.metrics`, and `accelerometer_pipeline.serialization`. A completed 10-participant JSON export is under `outputs/activity_day_runs/20261107_152630_587774_10trees/`. The Streamlit UI loads one or more validated activity-day JSON documents using the file uploader, then selects participant and saved window. It remains usable without Ollama through the deterministic rule-based responder. Start it with:
+`validate-config`, `audit-data`, `nonwear-sensitivity`, `evaluate-validation`, and `export-activity-days` are runnable. Epoch aggregation and activity-day JSON metrics/export are available through `accelerometer_pipeline.features`, `accelerometer_pipeline.metrics`, and `accelerometer_pipeline.serialization`. A completed 10-participant JSON export is under `outputs/activity_day_runs/20261107_152630_587774_10trees/`. The Streamlit UI accepts one schema-validated calendar-day JSON file at a time. It shows participant/date, a source-separated activity table with Duration or category-implied MET-hour bounds, and an interactive time-of-day timeline. The existing Ollama/local deterministic chat remains below the main widgets; data availability and sleep/bout panels are omitted from this UI. Trailing-24-hour JSON is not displayed by this UI. Start it with:
 
 ```powershell
 streamlit run src/accelerometer_app/ui.py
 ```
 
-For local chat inference, install Ollama and pull the configured model with `ollama pull qwen3:4b`. No hosted API or key is used. Select JSON files from the completed export run in the app; do not upload Parquet samples or expose them through a public server.
+For local chat inference, install Ollama and pull the configured model with `ollama pull qwen3:4b`. No hosted API or key is used. Select one calendar-day JSON file from the completed export run in the app; do not upload Parquet samples or expose them through a public server.
 
 Generate activity-day JSON sequentially from the authorized Parquet files with:
 
@@ -86,7 +86,7 @@ Generate activity-day JSON sequentially from the authorized Parquet files with:
 accelerometer-pipeline export-activity-days --input-dir Data --output-dir outputs/activity_day_runs --pipeline-config configs/pipeline.yaml
 ```
 
-The private snapshot includes 31 generated activity-day JSON files for all ten participants, plus run metadata, in `outputs/activity_day_runs/20261107_152630_587774_10trees/`. Upload files from its `activity_days/participants/` folders to explore the existing calendar-day and recording-end trailing-24-hour windows. These are model estimates, not ground truth.
+The private snapshot includes 31 generated activity-day JSON files for all ten participants, plus run metadata, in `outputs/activity_day_runs/20261107_152630_587774_10trees/`. Upload one `*_calendar_day_*.json` file from its `activity_days/participants/` folders. The `*_trailing_24_hours_*.json` exports remain available for other uses but are not accepted by this UI. Model estimates and SD_VM non-wear candidates are not ground truth.
 
 Run the command above to regenerate the files from the included Parquet data. Each new export gets a unique directory with `run_metadata.json` and `export_progress.log`; new outputs remain local and ignored by Git unless explicitly added.
 
