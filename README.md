@@ -1,6 +1,6 @@
 # Accelerometer Feedback Prototype
 
-This README is the runnable-project guide. The root `README.md` is the task-provided data description; leave it unchanged and follow its sharing restriction.
+This README is the runnable-project guide. The task-provided data description is preserved as the root `README-task.md`; follow its sharing restriction.
 
 ## Prerequisites
 
@@ -10,7 +10,7 @@ This README is the runnable-project guide. The root `README.md` is the task-prov
 - Ollama for local chatbot inference; no paid API or API key is used
 - The authorized task dataset placed locally under `Data/` as `P001.parquet` through `P010.parquet`
 
-The data owner confirms these public research data may be used for the task. At the user's request, the Parquet files are included in the private reviewer snapshot so reviewers can rerun the pipeline. Keep that repository private until the recruitment process is complete. The task-provided root `README.md`, recruitment documents, and source paper PDF are excluded.
+The data owner confirms these public research data may be used for the task. At the user's request, the Parquet files are included in the private reviewer snapshot so reviewers can rerun the pipeline. Keep that repository private until the recruitment process is complete. The task-provided root `README-task.md`, recruitment documents, and source paper PDF are excluded.
 
 ## Quick Start: Parquet to App
 
@@ -154,4 +154,4 @@ Validation tables/figures and methods/caveats are delivered under `reports/`. Ap
 
 ## Data and Sharing
 
-Use only the supplied dataset. The authorized private snapshot may contain `Data/P001.parquet` through `P010.parquet` so reviewers can reproduce the run. Do not make the repository public or share it outside the recruitment process before it ends. Do not copy the task-provided root `README.md`, recruitment documents, or source paper PDF into the repository. Follow the task's confidentiality restriction.
+Use only the supplied dataset. The authorized private snapshot may contain `Data/P001.parquet` through `P010.parquet` so reviewers can reproduce the run. Do not make the repository public or share it outside the recruitment process before it ends. Do not copy the task-provided root `README-task.md`, recruitment documents, or source paper PDF into the repository. Follow the task's confidentiality restriction.
