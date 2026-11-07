@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "accelerometer-feedback-prototype"
+version = "0.1.0"
+description = "Reproducible wrist accelerometer processing and feedback prototype"
+readme = "README-project.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy==2.5.4",
+  "pandas==3.1.1",
+  "pyarrow==26.0.1",
+  "pydantic==2.14.3",
+  "PyYAML==6.0.3",
+  "jsonschema==4.26.0",
+  "matplotlib==3.10.8",
+  "requests==2.34.2",
+  "scikit-learn==1.9.1",
+  "streamlit==1.67.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+accelerometer-pipeline = "accelerometer_pipeline.cli:main"
+
+[tool.setuptools]
+py-modules = ["load_data"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["accelerometer_pipeline*", "accelerometer_app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

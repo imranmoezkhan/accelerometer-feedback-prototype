@@ -1,0 +1,1746 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "run_id": "20261107_152630_587774",
+    "config_sha256": "3d1d6729d07764f4ea0d8b922d314bf767e58649db75c14555239471cbf39285",
+    "model": {
+      "backend": "random_forest",
+      "model": "RandomForestClassifier",
+      "model_version": "1.9.1",
+      "features": [
+        "x_mean_g",
+        "x_sd_g",
+        "x_min_g",
+        "x_max_g",
+        "y_mean_g",
+        "y_sd_g",
+        "y_min_g",
+        "y_max_g",
+        "z_mean_g",
+        "z_sd_g",
+        "z_min_g",
+        "z_max_g",
+        "vm_mean_g",
+        "vm_sd_g",
+        "vm_max_g",
+        "enmo_mean_mg",
+        "enmo_sd_mg",
+        "enmo_max_mg"
+      ],
+      "random_seed": 2026,
+      "class_weight": "balanced",
+      "n_estimators": 10,
+      "training_progress_interval_trees": 5,
+      "label_purity_rule": "unique_majority_at_or_above_0.50"
+    }
+  },
+  "participant_id": "P004",
+  "recording": {
+    "start_local": "2016-11-22T02:46:00",
+    "end_local": "2016-11-23T00:24:37.850000"
+  },
+  "window": {
+    "mode": "calendar_day",
+    "start_local": "2016-11-23T00:00:00",
+    "end_local": "2016-11-24T00:00:00",
+    "selected_date": "2016-11-23",
+    "partial_window": false
+  },
+  "epoch_summaries": [
+    {
+      "epoch_start_local": "2016-11-23T00:00:00",
+      "epoch_end_local": "2016-11-23T00:00:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:00:10",
+      "epoch_end_local": "2016-11-23T00:00:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:00:20",
+      "epoch_end_local": "2016-11-23T00:00:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:00:30",
+      "epoch_end_local": "2016-11-23T00:00:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:00:40",
+      "epoch_end_local": "2016-11-23T00:00:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:00:50",
+      "epoch_end_local": "2016-11-23T00:01:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:01:00",
+      "epoch_end_local": "2016-11-23T00:01:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:01:10",
+      "epoch_end_local": "2016-11-23T00:01:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:01:20",
+      "epoch_end_local": "2016-11-23T00:01:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:01:30",
+      "epoch_end_local": "2016-11-23T00:01:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:01:40",
+      "epoch_end_local": "2016-11-23T00:01:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:01:50",
+      "epoch_end_local": "2016-11-23T00:02:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:02:00",
+      "epoch_end_local": "2016-11-23T00:02:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:02:10",
+      "epoch_end_local": "2016-11-23T00:02:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:02:20",
+      "epoch_end_local": "2016-11-23T00:02:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:02:30",
+      "epoch_end_local": "2016-11-23T00:02:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:02:40",
+      "epoch_end_local": "2016-11-23T00:02:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:02:50",
+      "epoch_end_local": "2016-11-23T00:03:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:03:00",
+      "epoch_end_local": "2016-11-23T00:03:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:03:10",
+      "epoch_end_local": "2016-11-23T00:03:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sleep",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:03:20",
+      "epoch_end_local": "2016-11-23T00:03:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:03:30",
+      "epoch_end_local": "2016-11-23T00:03:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sleep",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:03:40",
+      "epoch_end_local": "2016-11-23T00:03:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sleep",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:03:50",
+      "epoch_end_local": "2016-11-23T00:04:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:04:00",
+      "epoch_end_local": "2016-11-23T00:04:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:04:10",
+      "epoch_end_local": "2016-11-23T00:04:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:04:20",
+      "epoch_end_local": "2016-11-23T00:04:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:04:30",
+      "epoch_end_local": "2016-11-23T00:04:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:04:40",
+      "epoch_end_local": "2016-11-23T00:04:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:04:50",
+      "epoch_end_local": "2016-11-23T00:05:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:05:00",
+      "epoch_end_local": "2016-11-23T00:05:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:05:10",
+      "epoch_end_local": "2016-11-23T00:05:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:05:20",
+      "epoch_end_local": "2016-11-23T00:05:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:05:30",
+      "epoch_end_local": "2016-11-23T00:05:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:05:40",
+      "epoch_end_local": "2016-11-23T00:05:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:05:50",
+      "epoch_end_local": "2016-11-23T00:06:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:06:00",
+      "epoch_end_local": "2016-11-23T00:06:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:06:10",
+      "epoch_end_local": "2016-11-23T00:06:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:06:20",
+      "epoch_end_local": "2016-11-23T00:06:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:06:30",
+      "epoch_end_local": "2016-11-23T00:06:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:06:40",
+      "epoch_end_local": "2016-11-23T00:06:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:06:50",
+      "epoch_end_local": "2016-11-23T00:07:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:07:00",
+      "epoch_end_local": "2016-11-23T00:07:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:07:10",
+      "epoch_end_local": "2016-11-23T00:07:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:07:20",
+      "epoch_end_local": "2016-11-23T00:07:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:07:30",
+      "epoch_end_local": "2016-11-23T00:07:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:07:40",
+      "epoch_end_local": "2016-11-23T00:07:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:07:50",
+      "epoch_end_local": "2016-11-23T00:08:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:08:00",
+      "epoch_end_local": "2016-11-23T00:08:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:08:10",
+      "epoch_end_local": "2016-11-23T00:08:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:08:20",
+      "epoch_end_local": "2016-11-23T00:08:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:08:30",
+      "epoch_end_local": "2016-11-23T00:08:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:08:40",
+      "epoch_end_local": "2016-11-23T00:08:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:08:50",
+      "epoch_end_local": "2016-11-23T00:09:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:09:00",
+      "epoch_end_local": "2016-11-23T00:09:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:09:10",
+      "epoch_end_local": "2016-11-23T00:09:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:09:20",
+      "epoch_end_local": "2016-11-23T00:09:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:09:30",
+      "epoch_end_local": "2016-11-23T00:09:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:09:40",
+      "epoch_end_local": "2016-11-23T00:09:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:09:50",
+      "epoch_end_local": "2016-11-23T00:10:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:10:00",
+      "epoch_end_local": "2016-11-23T00:10:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:10:10",
+      "epoch_end_local": "2016-11-23T00:10:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:10:20",
+      "epoch_end_local": "2016-11-23T00:10:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:10:30",
+      "epoch_end_local": "2016-11-23T00:10:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:10:40",
+      "epoch_end_local": "2016-11-23T00:10:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:10:50",
+      "epoch_end_local": "2016-11-23T00:11:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:11:00",
+      "epoch_end_local": "2016-11-23T00:11:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:11:10",
+      "epoch_end_local": "2016-11-23T00:11:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:11:20",
+      "epoch_end_local": "2016-11-23T00:11:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:11:30",
+      "epoch_end_local": "2016-11-23T00:11:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:11:40",
+      "epoch_end_local": "2016-11-23T00:11:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:11:50",
+      "epoch_end_local": "2016-11-23T00:12:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:12:00",
+      "epoch_end_local": "2016-11-23T00:12:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:12:10",
+      "epoch_end_local": "2016-11-23T00:12:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:12:20",
+      "epoch_end_local": "2016-11-23T00:12:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:12:30",
+      "epoch_end_local": "2016-11-23T00:12:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:12:40",
+      "epoch_end_local": "2016-11-23T00:12:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:12:50",
+      "epoch_end_local": "2016-11-23T00:13:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:13:00",
+      "epoch_end_local": "2016-11-23T00:13:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:13:10",
+      "epoch_end_local": "2016-11-23T00:13:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:13:20",
+      "epoch_end_local": "2016-11-23T00:13:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:13:30",
+      "epoch_end_local": "2016-11-23T00:13:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:13:40",
+      "epoch_end_local": "2016-11-23T00:13:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:13:50",
+      "epoch_end_local": "2016-11-23T00:14:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:14:00",
+      "epoch_end_local": "2016-11-23T00:14:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:14:10",
+      "epoch_end_local": "2016-11-23T00:14:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:14:20",
+      "epoch_end_local": "2016-11-23T00:14:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:14:30",
+      "epoch_end_local": "2016-11-23T00:14:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:14:40",
+      "epoch_end_local": "2016-11-23T00:14:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:14:50",
+      "epoch_end_local": "2016-11-23T00:15:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:15:00",
+      "epoch_end_local": "2016-11-23T00:15:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:15:10",
+      "epoch_end_local": "2016-11-23T00:15:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:15:20",
+      "epoch_end_local": "2016-11-23T00:15:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:15:30",
+      "epoch_end_local": "2016-11-23T00:15:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:15:40",
+      "epoch_end_local": "2016-11-23T00:15:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:15:50",
+      "epoch_end_local": "2016-11-23T00:16:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:16:00",
+      "epoch_end_local": "2016-11-23T00:16:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:16:10",
+      "epoch_end_local": "2016-11-23T00:16:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:16:20",
+      "epoch_end_local": "2016-11-23T00:16:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:16:30",
+      "epoch_end_local": "2016-11-23T00:16:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:16:40",
+      "epoch_end_local": "2016-11-23T00:16:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:16:50",
+      "epoch_end_local": "2016-11-23T00:17:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:17:00",
+      "epoch_end_local": "2016-11-23T00:17:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:17:10",
+      "epoch_end_local": "2016-11-23T00:17:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:17:20",
+      "epoch_end_local": "2016-11-23T00:17:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:17:30",
+      "epoch_end_local": "2016-11-23T00:17:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:17:40",
+      "epoch_end_local": "2016-11-23T00:17:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:17:50",
+      "epoch_end_local": "2016-11-23T00:18:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:18:00",
+      "epoch_end_local": "2016-11-23T00:18:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:18:10",
+      "epoch_end_local": "2016-11-23T00:18:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:18:20",
+      "epoch_end_local": "2016-11-23T00:18:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:18:30",
+      "epoch_end_local": "2016-11-23T00:18:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:18:40",
+      "epoch_end_local": "2016-11-23T00:18:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:18:50",
+      "epoch_end_local": "2016-11-23T00:19:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:19:00",
+      "epoch_end_local": "2016-11-23T00:19:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:19:10",
+      "epoch_end_local": "2016-11-23T00:19:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:19:20",
+      "epoch_end_local": "2016-11-23T00:19:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:19:30",
+      "epoch_end_local": "2016-11-23T00:19:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:19:40",
+      "epoch_end_local": "2016-11-23T00:19:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:19:50",
+      "epoch_end_local": "2016-11-23T00:20:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:20:00",
+      "epoch_end_local": "2016-11-23T00:20:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:20:10",
+      "epoch_end_local": "2016-11-23T00:20:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:20:20",
+      "epoch_end_local": "2016-11-23T00:20:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:20:30",
+      "epoch_end_local": "2016-11-23T00:20:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:20:40",
+      "epoch_end_local": "2016-11-23T00:20:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:20:50",
+      "epoch_end_local": "2016-11-23T00:21:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:21:00",
+      "epoch_end_local": "2016-11-23T00:21:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:21:10",
+      "epoch_end_local": "2016-11-23T00:21:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:21:20",
+      "epoch_end_local": "2016-11-23T00:21:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:21:30",
+      "epoch_end_local": "2016-11-23T00:21:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:21:40",
+      "epoch_end_local": "2016-11-23T00:21:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:21:50",
+      "epoch_end_local": "2016-11-23T00:22:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:22:00",
+      "epoch_end_local": "2016-11-23T00:22:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:22:10",
+      "epoch_end_local": "2016-11-23T00:22:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:22:20",
+      "epoch_end_local": "2016-11-23T00:22:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:22:30",
+      "epoch_end_local": "2016-11-23T00:22:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:22:40",
+      "epoch_end_local": "2016-11-23T00:22:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:22:50",
+      "epoch_end_local": "2016-11-23T00:23:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:23:00",
+      "epoch_end_local": "2016-11-23T00:23:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:23:10",
+      "epoch_end_local": "2016-11-23T00:23:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:23:20",
+      "epoch_end_local": "2016-11-23T00:23:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sleep",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:23:30",
+      "epoch_end_local": "2016-11-23T00:23:40",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:23:40",
+      "epoch_end_local": "2016-11-23T00:23:50",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:23:50",
+      "epoch_end_local": "2016-11-23T00:24:00",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "light",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:24:00",
+      "epoch_end_local": "2016-11-23T00:24:10",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:24:10",
+      "epoch_end_local": "2016-11-23T00:24:20",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sedentary",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:24:20",
+      "epoch_end_local": "2016-11-23T00:24:30",
+      "duration_minutes": 0.16666666666666666,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sleep",
+      "label_quality": null,
+      "partial_window": false
+    },
+    {
+      "epoch_start_local": "2016-11-23T00:24:30",
+      "epoch_end_local": "2016-11-23T00:24:37.850000",
+      "duration_minutes": 0.13083333333333333,
+      "status": "estimated_unlabeled",
+      "reference_label": null,
+      "estimated_state": "sleep",
+      "label_quality": null,
+      "partial_window": false
+    }
+  ],
+  "reference_labeled_minutes": {
+    "sleep": 0.0,
+    "sedentary": 0.0,
+    "light": 0.0,
+    "moderate_vigorous": 0.0
+  },
+  "estimated_unlabeled_minutes": {
+    "sleep": 0.9641666666666666,
+    "sedentary": 14.833333333333314,
+    "light": 8.833333333333336,
+    "moderate_vigorous": 0.0
+  },
+  "combined_daily_estimate_minutes": {
+    "sleep": 0.9641666666666666,
+    "sedentary": 14.833333333333314,
+    "light": 8.833333333333336,
+    "moderate_vigorous": 0.0
+  },
+  "data_availability_minutes": {
+    "recorded": 24.63083333333333,
+    "sensor_valid": 24.63083333333333,
+    "reference_labeled": 0.0,
+    "valid_unlabeled": 24.63083333333333,
+    "estimated_unlabeled": 24.63083333333333,
+    "invalid_or_gap": 0.0,
+    "nonwear_candidate": 0.0,
+    "nonwear_or_sleep_ambiguous": 0.0
+  },
+  "met_minute_summaries": {
+    "reference_labeled": {
+      "categories": {
+        "sedentary": {
+          "minutes": 0.0,
+          "met_minutes_lower": 0.0,
+          "met_minutes_upper_exclusive": 0.0
+        },
+        "light": {
+          "minutes": 0.0,
+          "met_minutes_lower": 0.0,
+          "met_minutes_upper_exclusive": 0.0
+        },
+        "moderate_vigorous": {
+          "minutes": 0.0,
+          "met_minutes_lower": 0.0,
+          "met_minutes_upper_exclusive": null
+        }
+      },
+      "total_met_minutes_lower": 0.0,
+      "total_met_minutes_upper_exclusive": 0.0,
+      "upper_bound_is_finite": true
+    },
+    "estimated_unlabeled": {
+      "categories": {
+        "sedentary": {
+          "minutes": 14.833333333333314,
+          "met_minutes_lower": 0.0,
+          "met_minutes_upper_exclusive": 22.24999999999997
+        },
+        "light": {
+          "minutes": 8.833333333333336,
+          "met_minutes_lower": 13.250000000000004,
+          "met_minutes_upper_exclusive": 26.500000000000007
+        },
+        "moderate_vigorous": {
+          "minutes": 0.0,
+          "met_minutes_lower": 0.0,
+          "met_minutes_upper_exclusive": null
+        }
+      },
+      "total_met_minutes_lower": 13.250000000000004,
+      "total_met_minutes_upper_exclusive": 48.74999999999998,
+      "upper_bound_is_finite": true
+    },
+    "combined_daily_estimate": {
+      "categories": {
+        "sedentary": {
+          "minutes": 14.833333333333314,
+          "met_minutes_lower": 0.0,
+          "met_minutes_upper_exclusive": 22.24999999999997
+        },
+        "light": {
+          "minutes": 8.833333333333336,
+          "met_minutes_lower": 13.250000000000004,
+          "met_minutes_upper_exclusive": 26.500000000000007
+        },
+        "moderate_vigorous": {
+          "minutes": 0.0,
+          "met_minutes_lower": 0.0,
+          "met_minutes_upper_exclusive": null
+        }
+      },
+      "total_met_minutes_lower": 13.250000000000004,
+      "total_met_minutes_upper_exclusive": 48.74999999999998,
+      "upper_bound_is_finite": true
+    }
+  },
+  "sleep_episodes": [
+    {
+      "source": "estimated_unlabeled",
+      "start_local": "2016-11-23T00:03:10",
+      "end_local": "2016-11-23T00:03:20",
+      "wake_date": "2016-11-23",
+      "duration_minutes": 0.16666666666666666,
+      "window_overlap_minutes": 0.16666666666666666,
+      "attributed_to_wake_date": true
+    },
+    {
+      "source": "estimated_unlabeled",
+      "start_local": "2016-11-23T00:03:30",
+      "end_local": "2016-11-23T00:03:50",
+      "wake_date": "2016-11-23",
+      "duration_minutes": 0.3333333333333333,
+      "window_overlap_minutes": 0.3333333333333333,
+      "attributed_to_wake_date": true
+    },
+    {
+      "source": "estimated_unlabeled",
+      "start_local": "2016-11-23T00:23:20",
+      "end_local": "2016-11-23T00:23:30",
+      "wake_date": "2016-11-23",
+      "duration_minutes": 0.16666666666666666,
+      "window_overlap_minutes": 0.16666666666666666,
+      "attributed_to_wake_date": true
+    },
+    {
+      "source": "estimated_unlabeled",
+      "start_local": "2016-11-23T00:24:20",
+      "end_local": "2016-11-23T00:24:37.850000",
+      "wake_date": "2016-11-23",
+      "duration_minutes": 0.29750000000000004,
+      "window_overlap_minutes": 0.29750000000000004,
+      "attributed_to_wake_date": true
+    }
+  ],
+  "sedentary_bouts": [
+    {
+      "source": "estimated_unlabeled",
+      "start_local": "2016-11-23T00:00:40",
+      "end_local": "2016-11-23T00:00:50",
+      "duration_minutes": 0.16666666666666666
+    },
+    {
+      "source": "estimated_unlabeled",
+      "start_local": "2016-11-23T00:03:20",
+      "end_local": "2016-11-23T00:03:30",
+      "duration_minutes": 0.16666666666666666
+    },
+    {
+      "source": "estimated_unlabeled",
+      "start_local": "2016-11-23T00:04:00",
+      "end_local": "2016-11-23T00:04:10",
+      "duration_minutes": 0.16666666666666666
+    },
+    {
+      "source": "estimated_unlabeled",
+      "start_local": "2016-11-23T00:04:20",
+      "end_local": "2016-11-23T00:05:10",
+      "duration_minutes": 0.8333333333333334
+    },
+    {
+      "source": "estimated_unlabeled",
+      "start_local": "2016-11-23T00:05:30",
+      "end_local": "2016-11-23T00:05:40",
+      "duration_minutes": 0.16666666666666666
+    },
+    {
+      "source": "estimated_unlabeled",
+      "start_local": "2016-11-23T00:06:20",
+      "end_local": "2016-11-23T00:06:30",
+      "duration_minutes": 0.16666666666666666
+    },
+    {
+      "source": "estimated_unlabeled",
+      "start_local": "2016-11-23T00:08:00",
+      "end_local": "2016-11-23T00:08:20",
+      "duration_minutes": 0.3333333333333333
+    },
+    {
+      "source": "estimated_unlabeled",
+      "start_local": "2016-11-23T00:10:00",
+      "end_local": "2016-11-23T00:21:30",
+      "duration_minutes": 11.5
+    },
+    {
+      "source": "estimated_unlabeled",
+      "start_local": "2016-11-23T00:21:40",
+      "end_local": "2016-11-23T00:21:50",
+      "duration_minutes": 0.16666666666666666
+    },
+    {
+      "source": "estimated_unlabeled",
+      "start_local": "2016-11-23T00:22:00",
+      "end_local": "2016-11-23T00:22:20",
+      "duration_minutes": 0.3333333333333333
+    },
+    {
+      "source": "estimated_unlabeled",
+      "start_local": "2016-11-23T00:22:40",
+      "end_local": "2016-11-23T00:22:50",
+      "duration_minutes": 0.16666666666666666
+    },
+    {
+      "source": "estimated_unlabeled",
+      "start_local": "2016-11-23T00:23:30",
+      "end_local": "2016-11-23T00:23:50",
+      "duration_minutes": 0.3333333333333333
+    },
+    {
+      "source": "estimated_unlabeled",
+      "start_local": "2016-11-23T00:24:00",
+      "end_local": "2016-11-23T00:24:20",
+      "duration_minutes": 0.3333333333333333
+    }
+  ],
+  "status_accounting_valid": true
+}

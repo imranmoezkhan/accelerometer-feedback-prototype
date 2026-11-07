@@ -1,0 +1,10 @@
+llm:
+  provider: ollama
+  model_tag: qwen3:4b
+  base_url: http://localhost:11434
+  connect_timeout_seconds: 3
+  request_timeout_seconds: 60
+  max_output_tokens: 300
+app:
+  default_window_mode: calendar_day
+  allowed_window_modes: [calendar_day, trailing_24_hours]

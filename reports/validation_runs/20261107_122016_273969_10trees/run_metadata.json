@@ -1,0 +1,17 @@
+{
+  "run_id": "20261107_122016_273969",
+  "status": "complete",
+  "started_at": "2026-11-07T12:20:16+11:00",
+  "input_dir": "Data",
+  "output_dir": "reports\\validation_runs\\20261107_122016_273969_10trees",
+  "pipeline_config": "configs\\pipeline.yaml",
+  "pipeline_config_sha256": "3d1d6729d07764f4ea0d8b922d314bf767e58649db75c14555239471cbf39285",
+  "estimator_backend": "random_forest",
+  "n_estimators": 10,
+  "training_progress_interval_trees": 5,
+  "model_selection": "fixed_config_no_inner_folds",
+  "finished_at": "2026-11-07T12:23:40+11:00",
+  "participants": 10,
+  "model_fold_rows": 30,
+  "simulated_gap_blocks": 80
+}

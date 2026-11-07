@@ -1,0 +1,46 @@
+data:
+  expected_sampling_hz: 100
+  axis_min_g: -8.0
+  axis_max_g: 8.0
+quality:
+  max_nonfinite_fraction: 0.0
+  timestamp_gap_factor: 1.5
+  out_of_range_policy: flag_only
+  clipping_window_seconds: 900
+  clipping_step_seconds: 900
+  clipping_rail_tolerance_g: 0.5
+  clipping_fraction_limit: 0.30
+  clipping_severe_abs_g_threshold: 12.0
+  sensitivity_clipping_fraction_limit: [0.001, 0.01, 0.10, 0.30]
+  sensitivity_timestamp_gap_factor: [1.5, 2.0, 10.0]
+processing:
+  epoch_seconds: 10
+  epoch_alignment: recording_start
+labels:
+  min_label_purity: 0.50
+  label_tie_policy: mixed_label
+  sensitivity_min_label_purity: [0.50, 0.70, 0.90]
+nonwear:
+  method: vector_magnitude_sd
+  source_doi: 10.1080/02640414.2019.1703301
+  window_seconds: 1
+  step_seconds: 1
+  vector_magnitude_sd_threshold_mg: 13
+  min_consecutive_windows: 1800
+  short_wear_duration_lt_minutes: 30
+  short_wear_to_each_bordering_nonwear_fraction_lt: 0.30
+  sleep_context_bridge_seconds: 60
+  sleep_overlap_policy: preserve_reference_sleep_mark_unlabeled_ambiguous
+  sensitivity_min_consecutive_minutes: [15, 30, 45]
+  sensitivity_sd_threshold_mg: [10, 13, 16]
+estimator:
+  backend: random_forest
+  random_seed: 2026
+  class_weight: balanced
+  n_estimators: 10
+  training_progress_interval_trees: 5
+evaluation:
+  outer_split: leave_one_participant_out
+  model_selection: fixed_config_no_inner_folds
+  gap_simulation_error_percentile: 90
+  progress_log_enabled: true

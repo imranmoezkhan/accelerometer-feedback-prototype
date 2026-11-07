@@ -1,0 +1,5 @@
+met_value,expected_class,actual_class,passed
+1.49,sedentary,sedentary,True
+1.5,light,light,True
+2.99,light,light,True
+3.0,moderate_vigorous,moderate_vigorous,True

@@ -1,0 +1,4 @@
+model,role,tuning
+majority,reference baseline,none
+enmo_signal,signal baseline,none
+random_forest,configured primary tree baseline,none

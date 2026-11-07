@@ -1,0 +1,44 @@
+2026-11-07T15:26:30+11:00	Activity-day export started
+2026-11-07T15:26:30+11:00	Preparing participant 1/10: loading P001
+2026-11-07T15:27:01+11:00	Prepared P001: 10,021 epochs; 23,286 candidate detector windows
+2026-11-07T15:27:01+11:00	Preparing participant 2/10: loading P002
+2026-11-07T15:27:25+11:00	Prepared P002: 8,821 epochs; 9,224 candidate detector windows
+2026-11-07T15:27:25+11:00	Preparing participant 3/10: loading P003
+2026-11-07T15:27:50+11:00	Prepared P003: 9,721 epochs; 13,766 candidate detector windows
+2026-11-07T15:27:50+11:00	Preparing participant 4/10: loading P004
+2026-11-07T15:28:11+11:00	Prepared P004: 7,792 epochs; 2,081 candidate detector windows
+2026-11-07T15:28:11+11:00	Preparing participant 5/10: loading P005
+2026-11-07T15:28:39+11:00	Prepared P005: 9,901 epochs; 24,269 candidate detector windows
+2026-11-07T15:28:39+11:00	Preparing participant 6/10: loading P006
+2026-11-07T15:29:12+11:00	Prepared P006: 11,431 epochs; 0 candidate detector windows
+2026-11-07T15:29:12+11:00	Preparing participant 7/10: loading P007
+2026-11-07T15:29:39+11:00	Prepared P007: 10,081 epochs; 2,308 candidate detector windows
+2026-11-07T15:29:39+11:00	Preparing participant 8/10: loading P008
+2026-11-07T15:30:05+11:00	Prepared P008: 10,261 epochs; 8,958 candidate detector windows
+2026-11-07T15:30:05+11:00	Preparing participant 9/10: loading P009
+2026-11-07T15:30:23+11:00	Prepared P009: 7,308 epochs; 2,312 candidate detector windows
+2026-11-07T15:30:23+11:00	Preparing participant 10/10: loading P010
+2026-11-07T15:30:47+11:00	Prepared P010: 9,181 epochs; 6,178 candidate detector windows
+2026-11-07T15:30:47+11:00	Fitting configured estimator on eligible labeled epochs from all participants
+2026-11-07T15:30:48+11:00	Deployment fit: Random Forest trees 5/10 complete (63,453 training epochs)
+2026-11-07T15:30:49+11:00	Deployment fit: Random Forest trees 10/10 complete (63,453 training epochs)
+2026-11-07T15:30:50+11:00	Predicting eligible unlabeled epochs for 1/10: P001
+2026-11-07T15:30:55+11:00	Exported 3 validated windows for P001
+2026-11-07T15:30:55+11:00	Predicting eligible unlabeled epochs for 2/10: P002
+2026-11-07T15:31:01+11:00	Exported 3 validated windows for P002
+2026-11-07T15:31:01+11:00	Predicting eligible unlabeled epochs for 3/10: P003
+2026-11-07T15:31:06+11:00	Exported 3 validated windows for P003
+2026-11-07T15:31:06+11:00	Predicting eligible unlabeled epochs for 4/10: P004
+2026-11-07T15:31:11+11:00	Exported 3 validated windows for P004
+2026-11-07T15:31:11+11:00	Predicting eligible unlabeled epochs for 5/10: P005
+2026-11-07T15:31:16+11:00	Exported 3 validated windows for P005
+2026-11-07T15:31:16+11:00	Predicting eligible unlabeled epochs for 6/10: P006
+2026-11-07T15:31:23+11:00	Exported 4 validated windows for P006
+2026-11-07T15:31:23+11:00	Predicting eligible unlabeled epochs for 7/10: P007
+2026-11-07T15:31:28+11:00	Exported 3 validated windows for P007
+2026-11-07T15:31:28+11:00	Predicting eligible unlabeled epochs for 8/10: P008
+2026-11-07T15:31:34+11:00	Exported 4 validated windows for P008
+2026-11-07T15:31:34+11:00	Predicting eligible unlabeled epochs for 9/10: P009
+2026-11-07T15:31:38+11:00	Exported 2 validated windows for P009
+2026-11-07T15:31:38+11:00	Predicting eligible unlabeled epochs for 10/10: P010
+2026-11-07T15:31:44+11:00	Exported 3 validated windows for P010

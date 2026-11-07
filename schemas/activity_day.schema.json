@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:monash:accelerometer:activity-day:1.0.0",
+  "title": "Accelerometer Activity Day",
+  "description": "Source-separated, participant-local activity metrics for one selected window.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "metadata",
+    "participant_id",
+    "recording",
+    "window",
+    "epoch_summaries",
+    "reference_labeled_minutes",
+    "estimated_unlabeled_minutes",
+    "combined_daily_estimate_minutes",
+    "data_availability_minutes",
+    "met_minute_summaries",
+    "sleep_episodes",
+    "sedentary_bouts",
+    "status_accounting_valid"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run_id", "config_sha256", "model"],
+      "properties": {
+        "run_id": {"type": "string", "minLength": 1},
+        "config_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "model": {
+          "type": "object",
+          "required": ["backend", "model", "model_version", "features", "random_seed", "class_weight", "label_purity_rule"],
+          "properties": {
+            "backend": {"type": "string", "minLength": 1},
+            "model": {"type": "string", "minLength": 1},
+            "model_version": {"type": "string", "minLength": 1},
+            "features": {"type": "array", "items": {"type": "string"}},
+            "random_seed": {"type": "integer", "minimum": 0},
+            "class_weight": {"type": "string", "minLength": 1},
+            "label_purity_rule": {"type": "string", "minLength": 1},
+            "n_estimators": {"type": "integer", "minimum": 1},
+            "training_progress_interval_trees": {"type": "integer", "minimum": 0}
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "participant_id": {"type": "string", "pattern": "^P[0-9]{3}$"},
+    "recording": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_local", "end_local"],
+      "properties": {
+        "start_local": {"type": ["string", "null"], "format": "date-time"},
+        "end_local": {"type": ["string", "null"], "format": "date-time"}
+      }
+    },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "start_local", "end_local", "selected_date", "partial_window"],
+      "properties": {
+        "mode": {"enum": ["calendar_day", "trailing_24_hours"]},
+        "start_local": {"type": "string", "format": "date-time"},
+        "end_local": {"type": "string", "format": "date-time"},
+        "selected_date": {"type": ["string", "null"], "format": "date"},
+        "partial_window": {"type": "boolean"}
+      }
+    },
+    "epoch_summaries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["epoch_start_local", "epoch_end_local", "duration_minutes", "status", "reference_label", "estimated_state", "label_quality", "partial_window"],
+        "properties": {
+          "epoch_start_local": {"type": "string", "format": "date-time"},
+          "epoch_end_local": {"type": "string", "format": "date-time"},
+          "duration_minutes": {"type": "number", "minimum": 0},
+          "status": {"enum": ["invalid_or_gap", "reference_labeled", "estimated_unlabeled", "nonwear_candidate", "nonwear_or_sleep_ambiguous"]},
+          "reference_label": {"type": ["string", "null"], "enum": ["sleep", "sedentary", "light", "moderate_vigorous", null]},
+          "estimated_state": {"type": ["string", "null"], "enum": ["sleep", "sedentary", "light", "moderate_vigorous", null]},
+          "label_quality": {"type": ["string", "null"], "enum": ["pure", "mixed_label", null]},
+          "partial_window": {"type": "boolean"}
+        }
+      }
+    },
+    "reference_labeled_minutes": {"$ref": "#/$defs/activityMinutes"},
+    "estimated_unlabeled_minutes": {"$ref": "#/$defs/activityMinutes"},
+    "combined_daily_estimate_minutes": {"$ref": "#/$defs/activityMinutes"},
+    "data_availability_minutes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recorded", "sensor_valid", "reference_labeled", "valid_unlabeled", "estimated_unlabeled", "invalid_or_gap", "nonwear_candidate", "nonwear_or_sleep_ambiguous"],
+      "properties": {
+        "recorded": {"type": "number", "minimum": 0},
+        "sensor_valid": {"type": "number", "minimum": 0},
+        "reference_labeled": {"type": "number", "minimum": 0},
+        "valid_unlabeled": {"type": "number", "minimum": 0},
+        "estimated_unlabeled": {"type": "number", "minimum": 0},
+        "invalid_or_gap": {"type": "number", "minimum": 0},
+        "nonwear_candidate": {"type": "number", "minimum": 0},
+        "nonwear_or_sleep_ambiguous": {"type": "number", "minimum": 0}
+      }
+    },
+    "met_minute_summaries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference_labeled", "estimated_unlabeled", "combined_daily_estimate"],
+      "properties": {
+        "reference_labeled": {"$ref": "#/$defs/metSummary"},
+        "estimated_unlabeled": {"$ref": "#/$defs/metSummary"},
+        "combined_daily_estimate": {"$ref": "#/$defs/metSummary"}
+      }
+    },
+    "sleep_episodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "start_local", "end_local", "wake_date", "duration_minutes", "window_overlap_minutes", "attributed_to_wake_date"],
+        "properties": {
+          "source": {"enum": ["reference_labeled", "estimated_unlabeled"]},
+          "start_local": {"type": "string", "format": "date-time"},
+          "end_local": {"type": "string", "format": "date-time"},
+          "wake_date": {"type": "string", "format": "date"},
+          "duration_minutes": {"type": "number", "minimum": 0},
+          "window_overlap_minutes": {"type": "number", "minimum": 0},
+          "attributed_to_wake_date": {"type": "boolean"}
+        }
+      }
+    },
+    "sedentary_bouts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "start_local", "end_local", "duration_minutes"],
+        "properties": {
+          "source": {"enum": ["reference_labeled", "estimated_unlabeled"]},
+          "start_local": {"type": "string", "format": "date-time"},
+          "end_local": {"type": "string", "format": "date-time"},
+          "duration_minutes": {"type": "number", "minimum": 0}
+        }
+      }
+    },
+    "status_accounting_valid": {"const": true}
+  },
+  "$defs": {
+    "activityMinutes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sleep", "sedentary", "light", "moderate_vigorous"],
+      "properties": {
+        "sleep": {"type": "number", "minimum": 0},
+        "sedentary": {"type": "number", "minimum": 0},
+        "light": {"type": "number", "minimum": 0},
+        "moderate_vigorous": {"type": "number", "minimum": 0}
+      }
+    },
+    "metCategory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minutes", "met_minutes_lower", "met_minutes_upper_exclusive"],
+      "properties": {
+        "minutes": {"type": "number", "minimum": 0},
+        "met_minutes_lower": {"type": "number", "minimum": 0},
+        "met_minutes_upper_exclusive": {"type": ["number", "null"], "minimum": 0}
+      }
+    },
+    "metSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["categories", "total_met_minutes_lower", "total_met_minutes_upper_exclusive", "upper_bound_is_finite"],
+      "properties": {
+        "categories": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sedentary", "light", "moderate_vigorous"],
+          "properties": {
+            "sedentary": {"$ref": "#/$defs/metCategory"},
+            "light": {"$ref": "#/$defs/metCategory"},
+            "moderate_vigorous": {"$ref": "#/$defs/metCategory"}
+          }
+        },
+        "total_met_minutes_lower": {"type": "number", "minimum": 0},
+        "total_met_minutes_upper_exclusive": {"type": ["number", "null"], "minimum": 0},
+        "upper_bound_is_finite": {"type": "boolean"}
+      }
+    }
+  }
+}

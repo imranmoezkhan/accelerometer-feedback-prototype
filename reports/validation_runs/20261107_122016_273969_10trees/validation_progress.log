@@ -1,0 +1,113 @@
+2026-11-07T12:20:16+11:00	Validation run started
+2026-11-07T12:20:16+11:00	Preparing participant 1/10: loading P001
+2026-11-07T12:20:28+11:00	Prepared P001: 10,021 epochs
+2026-11-07T12:20:28+11:00	Preparing participant 2/10: loading P002
+2026-11-07T12:20:38+11:00	Prepared P002: 8,821 epochs
+2026-11-07T12:20:38+11:00	Preparing participant 3/10: loading P003
+2026-11-07T12:20:49+11:00	Prepared P003: 9,721 epochs
+2026-11-07T12:20:49+11:00	Preparing participant 4/10: loading P004
+2026-11-07T12:20:57+11:00	Prepared P004: 7,792 epochs
+2026-11-07T12:20:57+11:00	Preparing participant 5/10: loading P005
+2026-11-07T12:21:10+11:00	Prepared P005: 9,901 epochs
+2026-11-07T12:21:10+11:00	Preparing participant 6/10: loading P006
+2026-11-07T12:21:25+11:00	Prepared P006: 11,431 epochs
+2026-11-07T12:21:25+11:00	Preparing participant 7/10: loading P007
+2026-11-07T12:21:39+11:00	Prepared P007: 10,081 epochs
+2026-11-07T12:21:39+11:00	Preparing participant 8/10: loading P008
+2026-11-07T12:21:50+11:00	Prepared P008: 10,261 epochs
+2026-11-07T12:21:50+11:00	Preparing participant 9/10: loading P009
+2026-11-07T12:21:57+11:00	Prepared P009: 7,308 epochs
+2026-11-07T12:21:57+11:00	Preparing participant 10/10: loading P010
+2026-11-07T12:22:08+11:00	Prepared P010: 9,181 epochs
+2026-11-07T12:22:08+11:00	LOPO fold 1/10: held out P001; fit 55,862 eligible training epochs; score 7,591 eligible test epochs
+2026-11-07T12:22:08+11:00	LOPO fold 1/10: fitting majority
+2026-11-07T12:22:08+11:00	LOPO fold 1/10: scored majority
+2026-11-07T12:22:08+11:00	LOPO fold 1/10: fitting enmo_signal
+2026-11-07T12:22:08+11:00	LOPO fold 1/10: scored enmo_signal
+2026-11-07T12:22:09+11:00	LOPO fold 1/10: fitting random_forest
+2026-11-07T12:22:10+11:00	LOPO fold 1/10: Random Forest trees 5/10 complete (55,862 training epochs)
+2026-11-07T12:22:11+11:00	LOPO fold 1/10: Random Forest trees 10/10 complete (55,862 training epochs)
+2026-11-07T12:22:11+11:00	LOPO fold 1/10: scored random_forest
+2026-11-07T12:22:16+11:00	LOPO fold 2/10: held out P002; fit 57,753 eligible training epochs; score 5,700 eligible test epochs
+2026-11-07T12:22:16+11:00	LOPO fold 2/10: fitting majority
+2026-11-07T12:22:16+11:00	LOPO fold 2/10: scored majority
+2026-11-07T12:22:17+11:00	LOPO fold 2/10: fitting enmo_signal
+2026-11-07T12:22:17+11:00	LOPO fold 2/10: scored enmo_signal
+2026-11-07T12:22:17+11:00	LOPO fold 2/10: fitting random_forest
+2026-11-07T12:22:19+11:00	LOPO fold 2/10: Random Forest trees 5/10 complete (57,753 training epochs)
+2026-11-07T12:22:20+11:00	LOPO fold 2/10: Random Forest trees 10/10 complete (57,753 training epochs)
+2026-11-07T12:22:20+11:00	LOPO fold 2/10: scored random_forest
+2026-11-07T12:22:23+11:00	LOPO fold 3/10: held out P003; fit 57,438 eligible training epochs; score 6,015 eligible test epochs
+2026-11-07T12:22:23+11:00	LOPO fold 3/10: fitting majority
+2026-11-07T12:22:23+11:00	LOPO fold 3/10: scored majority
+2026-11-07T12:22:23+11:00	LOPO fold 3/10: fitting enmo_signal
+2026-11-07T12:22:24+11:00	LOPO fold 3/10: scored enmo_signal
+2026-11-07T12:22:24+11:00	LOPO fold 3/10: fitting random_forest
+2026-11-07T12:22:26+11:00	LOPO fold 3/10: Random Forest trees 5/10 complete (57,438 training epochs)
+2026-11-07T12:22:27+11:00	LOPO fold 3/10: Random Forest trees 10/10 complete (57,438 training epochs)
+2026-11-07T12:22:27+11:00	LOPO fold 3/10: scored random_forest
+2026-11-07T12:22:31+11:00	LOPO fold 4/10: held out P004; fit 57,766 eligible training epochs; score 5,687 eligible test epochs
+2026-11-07T12:22:31+11:00	LOPO fold 4/10: fitting majority
+2026-11-07T12:22:31+11:00	LOPO fold 4/10: scored majority
+2026-11-07T12:22:31+11:00	LOPO fold 4/10: fitting enmo_signal
+2026-11-07T12:22:31+11:00	LOPO fold 4/10: scored enmo_signal
+2026-11-07T12:22:32+11:00	LOPO fold 4/10: fitting random_forest
+2026-11-07T12:22:33+11:00	LOPO fold 4/10: Random Forest trees 5/10 complete (57,766 training epochs)
+2026-11-07T12:22:34+11:00	LOPO fold 4/10: Random Forest trees 10/10 complete (57,766 training epochs)
+2026-11-07T12:22:34+11:00	LOPO fold 4/10: scored random_forest
+2026-11-07T12:22:38+11:00	LOPO fold 5/10: held out P005; fit 56,396 eligible training epochs; score 7,057 eligible test epochs
+2026-11-07T12:22:38+11:00	LOPO fold 5/10: fitting majority
+2026-11-07T12:22:38+11:00	LOPO fold 5/10: scored majority
+2026-11-07T12:22:38+11:00	LOPO fold 5/10: fitting enmo_signal
+2026-11-07T12:22:38+11:00	LOPO fold 5/10: scored enmo_signal
+2026-11-07T12:22:39+11:00	LOPO fold 5/10: fitting random_forest
+2026-11-07T12:22:40+11:00	LOPO fold 5/10: Random Forest trees 5/10 complete (56,396 training epochs)
+2026-11-07T12:22:41+11:00	LOPO fold 5/10: Random Forest trees 10/10 complete (56,396 training epochs)
+2026-11-07T12:22:41+11:00	LOPO fold 5/10: scored random_forest
+2026-11-07T12:22:45+11:00	LOPO fold 6/10: held out P006; fit 55,241 eligible training epochs; score 8,212 eligible test epochs
+2026-11-07T12:22:45+11:00	LOPO fold 6/10: fitting majority
+2026-11-07T12:22:45+11:00	LOPO fold 6/10: scored majority
+2026-11-07T12:22:46+11:00	LOPO fold 6/10: fitting enmo_signal
+2026-11-07T12:22:46+11:00	LOPO fold 6/10: scored enmo_signal
+2026-11-07T12:22:46+11:00	LOPO fold 6/10: fitting random_forest
+2026-11-07T12:22:48+11:00	LOPO fold 6/10: Random Forest trees 5/10 complete (55,241 training epochs)
+2026-11-07T12:22:49+11:00	LOPO fold 6/10: Random Forest trees 10/10 complete (55,241 training epochs)
+2026-11-07T12:22:49+11:00	LOPO fold 6/10: scored random_forest
+2026-11-07T12:22:53+11:00	LOPO fold 7/10: held out P007; fit 55,733 eligible training epochs; score 7,720 eligible test epochs
+2026-11-07T12:22:53+11:00	LOPO fold 7/10: fitting majority
+2026-11-07T12:22:53+11:00	LOPO fold 7/10: scored majority
+2026-11-07T12:22:53+11:00	LOPO fold 7/10: fitting enmo_signal
+2026-11-07T12:22:54+11:00	LOPO fold 7/10: scored enmo_signal
+2026-11-07T12:22:54+11:00	LOPO fold 7/10: fitting random_forest
+2026-11-07T12:22:55+11:00	LOPO fold 7/10: Random Forest trees 5/10 complete (55,733 training epochs)
+2026-11-07T12:22:56+11:00	LOPO fold 7/10: Random Forest trees 10/10 complete (55,733 training epochs)
+2026-11-07T12:22:56+11:00	LOPO fold 7/10: scored random_forest
+2026-11-07T12:23:06+11:00	LOPO fold 8/10: held out P008; fit 56,716 eligible training epochs; score 6,737 eligible test epochs
+2026-11-07T12:23:06+11:00	LOPO fold 8/10: fitting majority
+2026-11-07T12:23:06+11:00	LOPO fold 8/10: scored majority
+2026-11-07T12:23:07+11:00	LOPO fold 8/10: fitting enmo_signal
+2026-11-07T12:23:07+11:00	LOPO fold 8/10: scored enmo_signal
+2026-11-07T12:23:08+11:00	LOPO fold 8/10: fitting random_forest
+2026-11-07T12:23:10+11:00	LOPO fold 8/10: Random Forest trees 5/10 complete (56,716 training epochs)
+2026-11-07T12:23:12+11:00	LOPO fold 8/10: Random Forest trees 10/10 complete (56,716 training epochs)
+2026-11-07T12:23:12+11:00	LOPO fold 8/10: scored random_forest
+2026-11-07T12:23:18+11:00	LOPO fold 9/10: held out P009; fit 61,125 eligible training epochs; score 2,328 eligible test epochs
+2026-11-07T12:23:18+11:00	LOPO fold 9/10: fitting majority
+2026-11-07T12:23:19+11:00	LOPO fold 9/10: scored majority
+2026-11-07T12:23:19+11:00	LOPO fold 9/10: fitting enmo_signal
+2026-11-07T12:23:19+11:00	LOPO fold 9/10: scored enmo_signal
+2026-11-07T12:23:19+11:00	LOPO fold 9/10: fitting random_forest
+2026-11-07T12:23:22+11:00	LOPO fold 9/10: Random Forest trees 5/10 complete (61,125 training epochs)
+2026-11-07T12:23:24+11:00	LOPO fold 9/10: Random Forest trees 10/10 complete (61,125 training epochs)
+2026-11-07T12:23:24+11:00	LOPO fold 9/10: scored random_forest
+2026-11-07T12:23:27+11:00	LOPO fold 10/10: held out P010; fit 57,047 eligible training epochs; score 6,406 eligible test epochs
+2026-11-07T12:23:27+11:00	LOPO fold 10/10: fitting majority
+2026-11-07T12:23:27+11:00	LOPO fold 10/10: scored majority
+2026-11-07T12:23:27+11:00	LOPO fold 10/10: fitting enmo_signal
+2026-11-07T12:23:28+11:00	LOPO fold 10/10: scored enmo_signal
+2026-11-07T12:23:28+11:00	LOPO fold 10/10: fitting random_forest
+2026-11-07T12:23:31+11:00	LOPO fold 10/10: Random Forest trees 5/10 complete (57,047 training epochs)
+2026-11-07T12:23:33+11:00	LOPO fold 10/10: Random Forest trees 10/10 complete (57,047 training epochs)
+2026-11-07T12:23:33+11:00	LOPO fold 10/10: scored random_forest
+2026-11-07T12:23:40+11:00	Writing 10 validation tables to reports\validation_runs\20261107_122016_273969_10trees
+2026-11-07T12:23:40+11:00	Validation reports complete

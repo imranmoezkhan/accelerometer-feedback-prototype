@@ -1,0 +1,34 @@
+# Recruitment source documents; keep out of the project repository
+/README.md
+/plan-accelerometerFeedbackPrototype.prompt.md
+/spec.md
+/tasks.md
+/AgentRefresh/
+/load_data.R
+*.docx
+*.pdf
+.env
+.env.*
+~$*
+~WRL*.tmp
+
+# Parquet files are included only in the user-authorized private repository snapshot.
+
+# Python environments, bytecode, builds, and tests
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Generated pipeline output
+outputs/*
+!outputs/activity_day_runs/
+outputs/activity_day_runs/*
+!outputs/activity_day_runs/20261107_152630_587774_10trees/
+!outputs/activity_day_runs/20261107_152630_587774_10trees/**
