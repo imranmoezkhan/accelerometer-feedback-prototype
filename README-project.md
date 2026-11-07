@@ -12,6 +12,47 @@ This README is the runnable-project guide. The root `README.md` is the task-prov
 
 The data owner confirms these public research data may be used for the task. At the user's request, the Parquet files are included in the private reviewer snapshot so reviewers can rerun the pipeline. Keep that repository private until the recruitment process is complete. The task-provided root `README.md`, recruitment documents, and source paper PDF are excluded.
 
+## Quick Start: Parquet to App
+
+Run these steps from the project root in PowerShell. The pipeline expects all ten participant files, named `P001.parquet` through `P010.parquet`, in `Data/`.
+
+1. Create and activate the environment, then install the project:
+
+	```powershell
+	py -3.14 -m venv .venv
+	.\.venv\Scripts\Activate.ps1
+	python -m pip install --upgrade pip
+	python -m pip install -e ".[dev]"
+	```
+
+2. Validate the pipeline and app configuration:
+
+	```powershell
+	accelerometer-pipeline validate-config --pipeline-config configs/pipeline.yaml --app-config configs/app.yaml
+	```
+
+3. Optionally audit the input Parquet files before processing:
+
+	```powershell
+	accelerometer-pipeline audit-data --input-dir Data --output-csv reports/data_availability_by_participant.csv --trace-plot reports/signal_trace_review.png --pipeline-config configs/pipeline.yaml
+	```
+
+4. Export the activity-day JSON files:
+
+	```powershell
+	accelerometer-pipeline export-activity-days --input-dir Data --output-dir outputs/activity_day_runs --pipeline-config configs/pipeline.yaml
+	```
+
+	The command processes participants sequentially and creates a timestamped run folder under `outputs/activity_day_runs/`. App-ready files are in `activity_days/participants/Pxxx/` within that run folder. Use a file named `*_calendar_day_*.json`; the UI does not accept trailing-24-hour JSON.
+
+5. Start the app and upload one calendar-day JSON file from the new run:
+
+	```powershell
+	streamlit run src/accelerometer_app/ui.py
+	```
+
+	Open the local URL printed by Streamlit, select the JSON file from the export run, and the participant metrics and timeline will load. Parquet files stay in the pipeline input directory; do not upload them to the app.
+
 ## Environment Setup
 
 From the project root in PowerShell:
@@ -64,7 +105,7 @@ Run the participant-held-out evaluation and reports sequentially:
 accelerometer-pipeline evaluate-validation --input-dir Data --output-dir reports/validation_runs --pipeline-config configs/pipeline.yaml
 ```
 
-Each invocation creates a timestamped run folder with its own `run_metadata.json` and progress log. The run compares fixed majority, ENMO-signal, and the configured 10-tree Random Forest using outer leave-one-participant-out folds. It does not tune models or perform inner cross-validation. Follow progress live in PowerShell with `Get-Content <run-folder>\validation_progress.log -Wait -Tail 20`. Tree progress is controlled by `estimator.training_progress_interval_trees`; set it to `0` to disable per-batch tree messages. Reports include per-class metrics and confusion matrices, equal-participant and pooled summaries, simulated contiguous-gap errors, sleep episode comparisons, and MET boundary checks. Simulated-gap errors and non-wear results are validation/sensitivity summaries, not personal uncertainty intervals or wear-detection accuracy.
+Each invocation creates a timestamped run folder with its own `run_metadata.json` and progress log. Validation uses outer leave-one-participant-out folds. `evaluation.classifier_backends` selects the learned classifiers: it defaults to `[random_forest]` to limit runtime; set it to `[random_forest, mlp]` for a direct comparison on the same folds. The majority and ENMO-signal baselines remain in either case. The MLP has one 50-neuron ReLU hidden layer and uses Adam. A stratified 10% inner validation split from the nine outer-training participants controls early stopping; imputation, scaling, and class-balanced weights are fitted on the other 90% only. Training is capped at 250 epochs, and the early-stopped model is evaluated as-is without a second refit. There is no parameter grid search. Follow progress live in PowerShell with `Get-Content <run-folder>\validation_progress.log -Wait -Tail 20`. Tree progress is controlled by `estimator.training_progress_interval_trees`; set it to `0` to disable per-batch tree messages. Reports include confusion matrices, accuracy, per-class sensitivity/specificity, detailed precision/F1/balanced accuracy, equal-participant and pooled summaries, simulated contiguous-gap errors for configured classifiers, sleep episode comparisons, and MET boundary checks. Simulated-gap errors and non-wear results are validation/sensitivity summaries, not personal uncertainty intervals or wear-detection accuracy.
 
 ## Activity-Day JSON
 

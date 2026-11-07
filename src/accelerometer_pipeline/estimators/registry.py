@@ -10,8 +10,11 @@ import pandas as pd
 import sklearn
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
+from sklearn.neural_network import MLPClassifier
+from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
-from sklearn.utils.class_weight import compute_class_weight
+from sklearn.preprocessing import StandardScaler
+from sklearn.utils.class_weight import compute_class_weight, compute_sample_weight
 
 from accelerometer_pipeline.config import EstimatorSettings, PipelineConfig
 
@@ -52,6 +55,9 @@ class ActivityEstimator(Protocol):
 
     @property
     def metadata(self) -> dict[str, object]: ...
+
+    @property
+    def training_metadata(self) -> dict[str, object]: ...
 
 
 class RandomForestActivityEstimator:
@@ -160,6 +166,201 @@ class RandomForestActivityEstimator:
             ),
         }
 
+    @property
+    def training_metadata(self) -> dict[str, object]:
+        return self.metadata
+
+    def _require_fitted(self) -> None:
+        if not self._is_fitted:
+            raise RuntimeError("estimator must be fitted before prediction")
+
+
+class MLPActivityEstimator:
+    """Scaled, class-balanced, early-stopped single-hidden-layer MLP."""
+
+    def __init__(
+        self,
+        settings: EstimatorSettings,
+        label_purity_threshold: float,
+        progress_callback: Callable[[str], None] | None = None,
+    ) -> None:
+        self._settings = settings
+        self._label_purity_threshold = label_purity_threshold
+        self._progress_callback = progress_callback
+        self._preprocessor = Pipeline(
+            steps=[
+                ("imputer", SimpleImputer(strategy="median", keep_empty_features=True)),
+                ("scaler", StandardScaler()),
+            ]
+        )
+        self._classifier = MLPClassifier(
+            hidden_layer_sizes=(settings.mlp_hidden_layer_size,),
+            activation="relu",
+            solver="adam",
+            random_state=settings.random_seed,
+            max_iter=1,
+            early_stopping=False,
+        )
+        self._is_fitted = False
+        self._feature_names: tuple[str, ...] = FEATURE_COLUMNS
+        self._epochs_completed = 0
+        self._inner_training_epoch_count = 0
+        self._inner_validation_epoch_count = 0
+        self._stopping_reason: str | None = None
+        self._best_epoch = 0
+        self._best_validation_accuracy: float | None = None
+        self._best_epoch_training_loss: float | None = None
+        self._training_loss_curve: list[float] = []
+
+    def fit(self, features: pd.DataFrame, labels: Sequence[str]) -> Self:
+        if not isinstance(features, pd.DataFrame):
+            raise TypeError("features must be a pandas DataFrame with named epoch features")
+        if features.empty:
+            raise ValueError("cannot fit an estimator with no training epochs")
+        if len(features) != len(labels):
+            raise ValueError("features and labels must have the same number of rows")
+        missing_columns = set(FEATURE_COLUMNS).difference(features.columns)
+        if missing_columns:
+            raise ValueError("missing estimator features: " + ", ".join(sorted(missing_columns)))
+
+        normalized_labels = np.asarray([_canonical_label(label) for label in labels], dtype=object)
+        unknown_labels = set(normalized_labels).difference(ACTIVITY_CLASSES)
+        if unknown_labels:
+            raise ValueError("unknown activity labels: " + ", ".join(sorted(unknown_labels)))
+
+        self._feature_names = FEATURE_COLUMNS
+        training_features, validation_features, training_labels, validation_labels = train_test_split(
+            features.loc[:, self._feature_names],
+            normalized_labels,
+            test_size=self._settings.mlp_validation_fraction,
+            random_state=self._settings.random_seed,
+            stratify=normalized_labels,
+        )
+        self._inner_training_epoch_count = len(training_labels)
+        self._inner_validation_epoch_count = len(validation_labels)
+        if self._progress_callback is not None:
+            self._progress_callback(
+                f"MLP training started ({len(training_labels):,} training epochs, "
+                f"{len(validation_labels):,} validation epochs; "
+                f"maximum {self._settings.mlp_max_iter} epochs)"
+            )
+        scaled_features = self._preprocessor.fit_transform(training_features)
+        scaled_validation_features = self._preprocessor.transform(validation_features)
+        sample_weights = compute_sample_weight(
+            class_weight=self._settings.class_weight,
+            y=training_labels,
+        )
+        best_coefficients: list[np.ndarray] | None = None
+        best_intercepts: list[np.ndarray] | None = None
+        best_epoch_training_loss: float | None = None
+        best_validation_accuracy = -np.inf
+        epochs_without_improvement = 0
+        self._training_loss_curve = []
+
+        for epoch in range(self._settings.mlp_max_iter):
+            partial_fit_options: dict[str, object] = {
+                "sample_weight": sample_weights,
+            }
+            if epoch == 0:
+                partial_fit_options["classes"] = np.asarray(ACTIVITY_CLASSES, dtype=object)
+            self._classifier.partial_fit(
+                scaled_features,
+                training_labels,
+                **partial_fit_options,
+            )
+            self._training_loss_curve.append(float(self._classifier.loss_))
+            validation_accuracy = float(
+                np.mean(self._classifier.predict(scaled_validation_features) == validation_labels)
+            )
+            self._epochs_completed = epoch + 1
+
+            if validation_accuracy > best_validation_accuracy + self._settings.mlp_tol:
+                best_validation_accuracy = validation_accuracy
+                best_epoch_training_loss = float(self._classifier.loss_)
+                best_coefficients = [weights.copy() for weights in self._classifier.coefs_]
+                best_intercepts = [bias.copy() for bias in self._classifier.intercepts_]
+                self._best_epoch = epoch + 1
+                epochs_without_improvement = 0
+            else:
+                epochs_without_improvement += 1
+
+            if epochs_without_improvement >= self._settings.mlp_n_iter_no_change:
+                self._stopping_reason = "validation_accuracy_patience"
+                break
+        else:
+            self._stopping_reason = "epoch_cap"
+
+        if best_coefficients is None or best_intercepts is None:
+            raise RuntimeError("MLP early stopping did not produce a best validation model")
+        self._classifier.coefs_ = best_coefficients
+        self._classifier.intercepts_ = best_intercepts
+        self._best_validation_accuracy = float(best_validation_accuracy)
+        self._best_epoch_training_loss = best_epoch_training_loss
+        self._is_fitted = True
+        if self._progress_callback is not None:
+            self._progress_callback(
+                f"MLP training complete ({self._epochs_completed}/"
+                f"{self._settings.mlp_max_iter} epochs; {self._stopping_reason}; "
+                f"best validation accuracy {self._best_validation_accuracy:.4f})"
+            )
+        return self
+
+    def predict_proba(self, features: pd.DataFrame) -> np.ndarray:
+        self._require_fitted()
+        if not isinstance(features, pd.DataFrame):
+            raise TypeError("features must be a pandas DataFrame with named epoch features")
+        missing_columns = set(self._feature_names).difference(features.columns)
+        if missing_columns:
+            raise ValueError("missing estimator features: " + ", ".join(sorted(missing_columns)))
+        scaled_features = self._preprocessor.transform(features.loc[:, self._feature_names])
+        return self._classifier.predict_proba(scaled_features)
+
+    @property
+    def classes_(self) -> np.ndarray:
+        self._require_fitted()
+        return self._classifier.classes_
+
+    @property
+    def metadata(self) -> dict[str, object]:
+        return {
+            "backend": "mlp",
+            "model": "MLPClassifier",
+            "model_version": sklearn.__version__,
+            "features": list(self._feature_names),
+            "random_seed": self._settings.random_seed,
+            "class_weight": self._settings.class_weight,
+            "label_purity_rule": (
+                "unique_majority_at_or_above_"
+                f"{self._label_purity_threshold:.2f}"
+            ),
+        }
+
+    @property
+    def training_metadata(self) -> dict[str, object]:
+        metadata: dict[str, object] = {
+            **self.metadata,
+            "hidden_layer_sizes": list(self._classifier.hidden_layer_sizes),
+            "activation": self._classifier.activation,
+            "solver": self._classifier.solver,
+            "max_iter": self._settings.mlp_max_iter,
+            "validation_fraction": self._settings.mlp_validation_fraction,
+            "early_stopping": True,
+            "early_stopping_metric": "validation_accuracy",
+            "tol": self._settings.mlp_tol,
+            "n_iter_no_change": self._settings.mlp_n_iter_no_change,
+        }
+        if self._is_fitted:
+            metadata["inner_training_epoch_count"] = self._inner_training_epoch_count
+            metadata["inner_validation_epoch_count"] = self._inner_validation_epoch_count
+            metadata["epochs_completed"] = self._epochs_completed
+            metadata["best_epoch"] = self._best_epoch
+            metadata["stopping_reason"] = self._stopping_reason
+            metadata["best_validation_accuracy"] = self._best_validation_accuracy
+            metadata["best_epoch_training_loss"] = self._best_epoch_training_loss
+            metadata["last_training_loss"] = self._training_loss_curve[-1]
+            metadata["training_loss_curve"] = list(self._training_loss_curve)
+        return metadata
+
     def _require_fitted(self) -> None:
         if not self._is_fitted:
             raise RuntimeError("estimator must be fitted before prediction")
@@ -170,7 +371,10 @@ EstimatorFactory = Callable[[EstimatorSettings, float, ProgressCallback | None],
 _ESTIMATOR_REGISTRY: dict[str, EstimatorFactory] = {
     "random_forest": lambda settings, purity, progress: RandomForestActivityEstimator(
         settings, purity, progress
-    )
+    ),
+    "mlp": lambda settings, purity, progress: MLPActivityEstimator(
+        settings, purity, progress
+    ),
 }
 
 
@@ -191,14 +395,18 @@ def register_estimator(
 def create_estimator(
     config: PipelineConfig,
     progress_callback: ProgressCallback | None = None,
+    *,
+    backend: str | None = None,
 ) -> ActivityEstimator:
     """Create the configured estimator from the registry."""
-    backend = config.estimator.backend
+    selected_backend = config.estimator.backend if backend is None else backend
     try:
-        factory = _ESTIMATOR_REGISTRY[backend]
+        factory = _ESTIMATOR_REGISTRY[selected_backend]
     except KeyError as error:
         registered = ", ".join(sorted(_ESTIMATOR_REGISTRY))
-        raise ValueError(f"unknown estimator backend {backend!r}; registered: {registered}") from error
+        raise ValueError(
+            f"unknown estimator backend {selected_backend!r}; registered: {registered}"
+        ) from error
     return factory(config.estimator, config.labels.min_label_purity, progress_callback)
 
 

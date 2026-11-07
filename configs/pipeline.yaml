@@ -39,8 +39,14 @@ estimator:
   class_weight: balanced
   n_estimators: 10
   training_progress_interval_trees: 5
+  mlp_hidden_layer_size: 50
+  mlp_max_iter: 250
+  mlp_validation_fraction: 0.10
+  mlp_tol: 0.0001
+  mlp_n_iter_no_change: 10
 evaluation:
   outer_split: leave_one_participant_out
-  model_selection: fixed_config_no_inner_folds
+  model_selection: fixed_config_with_optional_inner_early_stopping
+  classifier_backends: [random_forest]
   gap_simulation_error_percentile: 90
   progress_log_enabled: true

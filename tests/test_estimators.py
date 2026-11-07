@@ -10,12 +10,14 @@ from accelerometer_pipeline.config import load_pipeline_config
 from accelerometer_pipeline.estimators import (
     FEATURE_COLUMNS,
     RandomForestActivityEstimator,
+    MLPActivityEstimator,
     create_estimator,
     fit_eligible_epochs,
     predict_estimable_unlabeled,
     register_estimator,
 )
 from accelerometer_pipeline.estimators import registry as registry_module
+from accelerometer_pipeline.estimators.registry import ACTIVITY_CLASSES
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 BASE_CONFIG = load_pipeline_config(PROJECT_ROOT / "configs" / "pipeline.yaml")
@@ -71,6 +73,65 @@ def test_random_forest_pipeline_metadata_and_probability_shape() -> None:
     assert estimator.classes_.tolist() == ["light", "moderate_vigorous", "sleep"]
     assert estimator.metadata["backend"] == "random_forest"
     assert estimator.metadata["label_purity_rule"] == "unique_majority_at_or_above_0.50"
+
+
+def test_mlp_backend_fit_scaling_balancing_and_deterministic_probabilities() -> None:
+    settings = BASE_CONFIG.estimator.model_copy(
+        update={"mlp_max_iter": 30, "mlp_n_iter_no_change": 4}
+    )
+    config = BASE_CONFIG.model_copy(update={"estimator": settings})
+    estimator = create_estimator(config, backend="mlp")
+    assert isinstance(estimator, MLPActivityEstimator)
+    pipeline_mlp_config = BASE_CONFIG.model_copy(
+        update={"estimator": settings.model_copy(update={"backend": "mlp"})}
+    )
+    assert isinstance(create_estimator(pipeline_mlp_config), MLPActivityEstimator)
+
+    rng = np.random.default_rng(2026)
+    labels = [label for label in ACTIVITY_CLASSES for _ in range(12)]
+    features = pd.DataFrame(
+        np.vstack(
+            [rng.normal(loc=index * 2.0, scale=0.2, size=(12, len(FEATURE_COLUMNS)))
+             for index in range(len(ACTIVITY_CLASSES))]
+        ),
+        columns=FEATURE_COLUMNS,
+    )
+    features.iloc[0, 0] = np.nan
+
+    estimator.fit(features, labels)
+    probabilities = estimator.predict_proba(features)
+
+    assert probabilities.shape == (len(features), len(ACTIVITY_CLASSES))
+    assert np.isfinite(probabilities).all()
+    assert np.allclose(probabilities.sum(axis=1), 1.0)
+    assert estimator._preprocessor.named_steps["scaler"].mean_.shape == (len(FEATURE_COLUMNS),)
+    assert estimator._preprocessor.named_steps["scaler"].n_samples_seen_ == 43
+    assert estimator.metadata["backend"] == "mlp"
+    assert set(estimator.metadata) == {
+        "backend",
+        "model",
+        "model_version",
+        "features",
+        "random_seed",
+        "class_weight",
+        "label_purity_rule",
+    }
+    training_metadata = estimator.training_metadata
+    assert training_metadata["hidden_layer_sizes"] == [50]
+    assert training_metadata["inner_training_epoch_count"] == 43
+    assert training_metadata["inner_validation_epoch_count"] == 5
+    assert training_metadata["epochs_completed"] <= 30
+    assert training_metadata["stopping_reason"] in {
+        "epoch_cap",
+        "validation_accuracy_patience",
+    }
+    assert 1 <= training_metadata["best_epoch"] <= training_metadata["epochs_completed"]
+    assert np.isfinite(training_metadata["best_epoch_training_loss"])
+    assert np.isfinite(training_metadata["last_training_loss"])
+    assert len(training_metadata["training_loss_curve"]) == training_metadata["epochs_completed"]
+
+    second = create_estimator(config, backend="mlp").fit(features, labels)
+    assert np.allclose(probabilities, second.predict_proba(features))
 
 
 def test_epoch_helpers_respect_training_and_prediction_statuses() -> None:

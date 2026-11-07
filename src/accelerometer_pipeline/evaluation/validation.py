@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Self
@@ -17,7 +18,7 @@ from accelerometer_pipeline.estimators.registry import FEATURE_COLUMNS, Activity
 from accelerometer_pipeline.features import build_epochs
 from accelerometer_pipeline.io.participant import load_participant
 
-MODEL_ORDER = ("majority", "enmo_signal", "random_forest")
+BASELINE_MODEL_ORDER = ("majority", "enmo_signal")
 CLASS_LABELS = ("sleep", "sedentary", "light", "moderate_vigorous")
 GAP_DURATION_BANDS = (
     "short_le_60_seconds",
@@ -57,6 +58,10 @@ class MajorityBaseline:
     @property
     def metadata(self) -> dict[str, object]:
         return {"backend": "majority", "model": "most_frequent_class"}
+
+    @property
+    def training_metadata(self) -> dict[str, object]:
+        return self.metadata
 
 
 class EnmoSignalBaseline:
@@ -100,6 +105,10 @@ class EnmoSignalBaseline:
             "max_depth": 3,
         }
 
+    @property
+    def training_metadata(self) -> dict[str, object]:
+        return self.metadata
+
 
 def _canonical_label(label: object) -> str:
     value = str(label)
@@ -128,8 +137,8 @@ def _new_model(
         return MajorityBaseline()
     if model_name == "enmo_signal":
         return EnmoSignalBaseline(config.estimator.random_seed)
-    if model_name == "random_forest":
-        return create_estimator(config, progress_callback=progress_callback)
+    if model_name in config.evaluation.classifier_backends:
+        return create_estimator(config, progress_callback=progress_callback, backend=model_name)
     raise ValueError(f"unknown validation model: {model_name}")
 
 
@@ -169,24 +178,37 @@ def _classification_metrics(truth: Sequence[str], prediction: Sequence[str]) -> 
     recalls: list[float] = []
     f1_values: list[float] = []
     all_classes_present = True
+    total = int(confusion.sum())
     for index, label in enumerate(CLASS_LABELS):
         support = int(confusion[index, :].sum())
         predicted_support = int(confusion[:, index].sum())
         true_positive = int(confusion[index, index])
+        false_positive = predicted_support - true_positive
+        false_negative = support - true_positive
+        true_negative = total - true_positive - false_positive - false_negative
+        precision = (
+            true_positive / predicted_support if predicted_support else None
+        )
+        recall = true_positive / support if support else None
+        negative_support = true_negative + false_positive
+        specificity = (
+            true_negative / negative_support if negative_support else None
+        )
+        f1_denominator = 2 * true_positive + false_positive + false_negative
+        f1 = 2 * true_positive / f1_denominator if f1_denominator else None
         if support == 0:
-            precision = recall = f1 = None
             all_classes_present = False
         else:
-            precision = true_positive / predicted_support if predicted_support else 0.0
-            recall = true_positive / support
-            f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+            assert recall is not None
             recalls.append(recall)
+        if f1 is not None and support > 0:
             f1_values.append(f1)
         class_metrics.append(
             {
                 "activity_class": label,
                 "precision": precision,
                 "recall_sensitivity": recall,
+                "specificity": specificity,
                 "f1": f1,
                 "support": support,
                 "predicted_support": predicted_support,
@@ -208,6 +230,7 @@ def _classification_metrics(truth: Sequence[str], prediction: Sequence[str]) -> 
             )
 
     return {
+        "accuracy": float(np.trace(confusion) / total) if total else None,
         "balanced_accuracy": float(np.mean(recalls)) if all_classes_present else None,
         "macro_f1": float(np.mean(f1_values)) if all_classes_present else None,
         "macro_f1_supported_classes": float(np.mean(f1_values)) if f1_values else None,
@@ -685,7 +708,7 @@ def _bool_runs(mask: np.ndarray) -> list[tuple[int, int]]:
 
 def _simulate_gaps(
     heldout: pd.DataFrame,
-    selected_predictions: pd.DataFrame,
+    selected_predictions: dict[str, pd.DataFrame],
     participant_id: str,
     epoch_seconds: int,
 ) -> tuple[list[dict[str, object]], list[dict[str, object]], list[dict[str, object]]]:
@@ -701,7 +724,10 @@ def _simulate_gaps(
         & ordered["reference_label"].notna()
     ).to_numpy()
     pure_runs = _run_is_contiguous(pure, starts_ns, ends_ns)
-    predictions_by_epoch = selected_predictions.set_index("epoch_index")["predicted_label"].to_dict()
+    predictions_by_model = {
+        model_name: frame.set_index("epoch_index")["predicted_label"].to_dict()
+        for model_name, frame in selected_predictions.items()
+    }
     availability = _availability_band(ordered)
     error_rows: list[dict[str, object]] = []
     episode_rows: list[dict[str, object]] = []
@@ -731,38 +757,67 @@ def _simulate_gaps(
         chosen_start = min(possible_starts, key=lambda value: abs(starts_ns[value] - target_start))
         block = ordered.iloc[chosen_start : chosen_start + block_epochs].copy()
         epoch_ids = block["epoch_index"].tolist()
-        if any(epoch_id not in predictions_by_epoch for epoch_id in epoch_ids):
+        missing_models = [
+            model_name
+            for model_name, predictions in predictions_by_model.items()
+            if any(epoch_id not in predictions for epoch_id in epoch_ids)
+        ]
+        if missing_models:
             selection_rows.append({**selection, "selection_status": "skipped_missing_outer_prediction"})
             continue
 
         block_id = f"{participant_id}_gap_{block_number:03d}"
         true_labels = [_canonical_label(label) for label in block["reference_label"]]
-        predicted_labels = [predictions_by_epoch[epoch_id] for epoch_id in epoch_ids]
         duration_minutes = block["duration_seconds"].to_numpy(dtype=np.float64) / 60.0
-        for activity_class in CLASS_LABELS:
-            true_minutes = float(sum(value for label, value in zip(true_labels, duration_minutes) if label == activity_class))
-            predicted_minutes = float(sum(value for label, value in zip(predicted_labels, duration_minutes) if label == activity_class))
-            bias = predicted_minutes - true_minutes
-            error_rows.append(
+        for model_name, predictions in predictions_by_model.items():
+            predicted_labels = [predictions[epoch_id] for epoch_id in epoch_ids]
+            for activity_class in CLASS_LABELS:
+                true_minutes = float(
+                    sum(
+                        value
+                        for label, value in zip(true_labels, duration_minutes)
+                        if label == activity_class
+                    )
+                )
+                predicted_minutes = float(
+                    sum(
+                        value
+                        for label, value in zip(predicted_labels, duration_minutes)
+                        if label == activity_class
+                    )
+                )
+                bias = predicted_minutes - true_minutes
+                error_rows.append(
+                    {
+                        "participant_id": participant_id,
+                        "model": model_name,
+                        "block_id": block_id,
+                        "activity_class": activity_class,
+                        "gap_duration_band": duration_band,
+                        "time_of_day": time_band,
+                        "label_availability_band": availability,
+                        "target_gap_minutes": target_seconds / 60.0,
+                        "scored_block_minutes": float(duration_minutes.sum()),
+                        "true_minutes": true_minutes,
+                        "predicted_minutes": predicted_minutes,
+                        "bias_minutes": bias,
+                        "absolute_error_minutes": abs(bias),
+                    }
+                )
+            episode_rows.extend(
                 {
-                    "participant_id": participant_id,
-                    "block_id": block_id,
-                    "activity_class": activity_class,
-                    "gap_duration_band": duration_band,
-                    "time_of_day": time_band,
-                    "label_availability_band": availability,
-                    "target_gap_minutes": target_seconds / 60.0,
-                    "scored_block_minutes": float(duration_minutes.sum()),
-                    "true_minutes": true_minutes,
-                    "predicted_minutes": predicted_minutes,
-                    "bias_minutes": bias,
-                    "absolute_error_minutes": abs(bias),
+                    **row,
+                    "model": model_name,
                 }
+                for row in _sleep_episode_comparisons(
+                    block, predicted_labels, participant_id, block_id
+                )
             )
-        episode_rows.extend(_sleep_episode_comparisons(block, predicted_labels, participant_id, block_id))
         selection_rows.append(
             {
                 **selection,
+                "block_id": block_id,
+                "models_scored": ";".join(predictions_by_model),
                 "scored_block_minutes": float(duration_minutes.sum()),
                 "selection_status": "scored",
             }
@@ -782,7 +837,7 @@ def _summarize_gap_errors(errors: pd.DataFrame) -> pd.DataFrame:
     if errors.empty:
         return pd.DataFrame()
     for dimension, extra_columns in dimensions.items():
-        keys = ["activity_class", *extra_columns]
+        keys = ["model", "activity_class", *extra_columns]
         for values, group in errors.groupby(keys, dropna=False, sort=True):
             if not isinstance(values, tuple):
                 values = (values,)
@@ -846,7 +901,11 @@ def evaluate_lopo(
     fold_rows: list[dict[str, object]] = []
     class_rows: list[dict[str, object]] = []
     confusion_rows: list[dict[str, object]] = []
-    predictions_by_model: dict[str, list[dict[str, object]]] = {name: [] for name in MODEL_ORDER}
+    learned_backends = list(config.evaluation.classifier_backends)
+    model_order = [*BASELINE_MODEL_ORDER, *learned_backends]
+    predictions_by_model: dict[str, list[dict[str, object]]] = {
+        name: [] for name in model_order
+    }
     gap_errors: list[dict[str, object]] = []
     sleep_episodes: list[dict[str, object]] = []
     gap_selection: list[dict[str, object]] = []
@@ -867,8 +926,7 @@ def evaluate_lopo(
             )
         training_classes = {_canonical_label(label) for label in train_eligible["reference_label"]}
         unsupported_training = [label for label in CLASS_LABELS if label not in training_classes]
-        fold_predictions: dict[str, np.ndarray] = {}
-        for model_name in MODEL_ORDER:
+        for model_name in model_order:
             if progress is not None:
                 progress(f"LOPO fold {fold_number}/{len(participant_ids)}: fitting {model_name}")
             model_progress = (
@@ -883,20 +941,21 @@ def evaluate_lopo(
             predictions, probabilities = _predict_labels(model, test_eligible)
             if progress is not None:
                 progress(f"LOPO fold {fold_number}/{len(participant_ids)}: scored {model_name}")
-            fold_predictions[model_name] = predictions
             metrics = _classification_metrics(test_eligible["reference_label"], predictions)
             fold_rows.append(
                 {
                     "participant_id": heldout_id,
                     "model": model_name,
-                    "gap_validation_model": "random_forest",
+                    "gap_validation_model": model_name if model_name in learned_backends else None,
                     "training_participants": ";".join(training_ids),
                     "training_epoch_count": len(train_eligible),
                     "test_epoch_count": len(test_eligible),
                     "unsupported_training_classes": ";".join(unsupported_training),
+                    "estimator_metadata": json.dumps(model.training_metadata, sort_keys=True),
                     **{
                         key: metrics[key]
                         for key in (
+                            "accuracy",
                             "balanced_accuracy",
                             "macro_f1",
                             "balanced_accuracy_supported_classes",
@@ -925,16 +984,19 @@ def evaluate_lopo(
                     }
                 )
 
-        chosen_predictions = pd.DataFrame(
-            [
-                row
-                for row in predictions_by_model["random_forest"]
-                if row["participant_id"] == heldout_id
-            ]
-        )
+        gap_predictions = {
+            model_name: pd.DataFrame(
+                [
+                    row
+                    for row in predictions_by_model[model_name]
+                    if row["participant_id"] == heldout_id
+                ]
+            )
+            for model_name in learned_backends
+        }
         errors, episodes, selections = _simulate_gaps(
             heldout,
-            chosen_predictions,
+            gap_predictions,
             heldout_id,
             config.processing.epoch_seconds,
         )
@@ -944,12 +1006,15 @@ def evaluate_lopo(
 
     fold_metrics = pd.DataFrame(fold_rows)
     summary_rows: list[dict[str, object]] = []
+    pooled_class_rows: list[dict[str, object]] = []
+    pooled_confusion_rows: list[dict[str, object]] = []
     for model_name, group in fold_metrics.groupby("model", sort=True):
         summary_rows.append(
             {
                 "summary_type": "equal_participant_primary",
                 "model": model_name,
                 "participant_count": int(group["participant_id"].nunique()),
+                "accuracy": group["accuracy"].mean(),
                 "balanced_accuracy": group["balanced_accuracy"].mean(),
                 "macro_f1": group["macro_f1"].mean(),
                 "balanced_accuracy_supported_classes": group[
@@ -962,11 +1027,20 @@ def evaluate_lopo(
         pooled_metrics = _classification_metrics(
             [row["truth"] for row in pooled], [row["predicted_label"] for row in pooled]
         )
+        pooled_class_rows.extend(
+            {"model": model_name, **row}
+            for row in pooled_metrics["class_metrics"]
+        )
+        pooled_confusion_rows.extend(
+            {"model": model_name, **row}
+            for row in pooled_metrics["confusion"]
+        )
         summary_rows.append(
             {
                 "summary_type": "pooled_epochs_secondary",
                 "model": model_name,
                 "participant_count": int(group["participant_id"].nunique()),
+                "accuracy": pooled_metrics["accuracy"],
                 "balanced_accuracy": pooled_metrics["balanced_accuracy"],
                 "macro_f1": pooled_metrics["macro_f1"],
                 "balanced_accuracy_supported_classes": pooled_metrics[
@@ -977,18 +1051,30 @@ def evaluate_lopo(
         )
 
     error_frame = pd.DataFrame(gap_errors)
+    fixed_models = [
+        {"model": "majority", "role": "reference baseline", "tuning": "none"},
+        {"model": "enmo_signal", "role": "signal baseline", "tuning": "none"},
+    ]
+    fixed_models.extend(
+        {
+            "model": backend,
+            "role": "configured activity classifier",
+            "tuning": (
+                "stratified_inner_validation_early_stopping"
+                if backend == "mlp"
+                else "fixed_config_no_inner_folds"
+            ),
+        }
+        for backend in learned_backends
+    )
     return {
         "fold_metrics": fold_metrics,
         "equal_participant_summary": pd.DataFrame(summary_rows),
         "class_metrics": pd.DataFrame(class_rows),
         "confusion_matrices": pd.DataFrame(confusion_rows),
-        "fixed_model_set": pd.DataFrame(
-            [
-                {"model": "majority", "role": "reference baseline", "tuning": "none"},
-                {"model": "enmo_signal", "role": "signal baseline", "tuning": "none"},
-                {"model": "random_forest", "role": "configured primary tree baseline", "tuning": "none"},
-            ]
-        ),
+        "pooled_class_metrics": pd.DataFrame(pooled_class_rows),
+        "pooled_confusion_matrices": pd.DataFrame(pooled_confusion_rows),
+        "fixed_model_set": pd.DataFrame(fixed_models),
         "simulated_gap_block_errors": error_frame,
         "simulated_gap_error_summary": _summarize_gap_errors(error_frame),
         "simulated_gap_selection": pd.DataFrame(gap_selection),
@@ -1049,14 +1135,15 @@ def _write_validation_note(
         statuses = gap_selections["selection_status"]
         scored_blocks = int(statuses.eq("scored").sum())
         skipped_blocks = int(len(statuses) - scored_blocks)
+    configured_backends = ", ".join(config.evaluation.classifier_backends)
     text = [
         "# Task 7 Validation and Caveats",
         "",
         "## Method",
         "",
-        "Outer evaluation leaves one participant out. No inner model selection or hyperparameter tuning is performed. Each outer training set fits the same predeclared majority baseline, ENMO-only shallow signal tree, and configured class-weighted Random Forest; imputation and class weights are fitted from that outer training set only. Random Forest is fixed a priori for simulated-gap scoring. Equal-participant summaries are primary; pooled-epoch results are secondary.",
+        "Outer evaluation leaves one participant out. Each outer training set fits the majority baseline, ENMO-only shallow signal tree, and configured learned classifier backends. No parameter grid search or inner cross-validation is performed. The MLP uses an internal stratified 10% validation split from the outer training epochs for early stopping; the held-out participant is not used for preprocessing, class weights, stopping, or fitting. Equal-participant summaries are primary; pooled-epoch results are secondary.",
         "",
-        "Simulated gaps use representative observed unlabeled run durations and local time-of-day bands. A contiguous, pure-reference block of matching duration and time band is selected from the outer held-out participant. That participant is excluded from all training; block labels are used only for scoring. These are validation-set errors, not personal prediction intervals, and do not prove accuracy in truly unlabeled periods.",
+        "Simulated gaps use representative observed estimated-unlabeled run durations and local time-of-day bands. One contiguous, pure-reference block of matching duration and time band is selected from each outer held-out participant and scored for every configured learned classifier using the same blocks. That participant is excluded from all training; block labels are used only for scoring. These are validation-set errors, not personal prediction intervals, and do not prove accuracy in truly unlabeled periods.",
         "",
         "Sleep episode comparisons use the task's rounded diary-derived reference labels at epoch resolution; no independent continuous sleep measure is supplied. MET boundary checks verify sedentary <1.5, light 1.5 to <3, and moderate-vigorous >=3 METs.",
         "",
@@ -1065,10 +1152,12 @@ def _write_validation_note(
         "## Coverage",
         "",
         f"- Outer folds: {folds['participant_id'].nunique()} participants; {len(folds)} model-by-fold results.",
-        "- Model selection: none; fixed baseline models and configured parameters are used to limit compute.",
+        f"- Configured learned classifiers: {configured_backends}; majority and ENMO-signal baselines are also reported.",
+        f"- MLP: one hidden layer of {config.estimator.mlp_hidden_layer_size} ReLU neurons, Adam, class-balanced sample weights, {config.estimator.mlp_validation_fraction:.0%} stratified inner validation, {config.estimator.mlp_max_iter}-epoch cap, and {config.estimator.mlp_n_iter_no_change}-epoch validation-accuracy patience.",
         f"- Simulated blocks scored: {scored_blocks}; skipped for insufficient matching labeled coverage: {skipped_blocks}.",
         f"- Epoch duration: {config.processing.epoch_seconds} seconds; label purity threshold: {config.labels.min_label_purity:.2f}.",
-        f"- Random Forest trees per outer fold: {config.estimator.n_estimators}; no hyperparameter tuning was performed.",
+        f"- Random Forest trees per outer fold: {config.estimator.n_estimators}; no parameter grid search was performed.",
+        "- Class metrics include precision, sensitivity, specificity, and F1; fold summaries also include accuracy, balanced accuracy, and macro-F1.",
         "- Per-class metrics are null when that class is absent from a test fold; unsupported training classes are listed in `fold_metrics.csv`.",
     ]
     (report_dir / "validation_methods_caveats.md").write_text("\n".join(text) + "\n", encoding="utf-8")

@@ -81,13 +81,23 @@ def test_sequential_export_runner_writes_valid_windows(
 
     class FakeEstimator:
         metadata = {
-            "backend": "test",
-            "model": "fake",
-            "model_version": "test",
-            "features": [],
-            "random_seed": 0,
+            "backend": "mlp",
+            "model": "MLPClassifier",
+            "model_version": "1.9.1",
+            "features": ["enmo_mean_mg"],
+            "random_seed": 2026,
             "class_weight": "balanced",
-            "label_purity_rule": "test",
+            "label_purity_rule": "unique_majority_at_or_above_0.50",
+        }
+        training_metadata = {
+            **metadata,
+            "hidden_layer_sizes": [50],
+            "epochs_completed": 12,
+            "best_epoch": 10,
+            "best_validation_accuracy": 0.75,
+            "best_epoch_training_loss": 0.18,
+            "last_training_loss": 0.2,
+            "training_loss_curve": [0.8, 0.2],
         }
 
     monkeypatch.setattr(export_module, "create_estimator", lambda config, progress_callback=None: FakeEstimator())
@@ -109,6 +119,8 @@ def test_sequential_export_runner_writes_valid_windows(
     files = sorted((output_dir / "participants" / "P001").glob("*.json"))
     assert result["participants"] == 1
     assert result["documents"] == 3
+    assert result["estimator"]["backend"] == "mlp"
+    assert result["estimator_training"]["hidden_layer_sizes"] == [50]
     assert len(files) == 3
     assert any("Prepared P001" in message for message in progress_messages)
     assert any("Exported 3 validated windows" in message for message in progress_messages)

@@ -97,13 +97,25 @@ class EstimatorSettings(StrictConfigModel):
     class_weight: Literal["balanced"]
     n_estimators: int = Field(gt=0)
     training_progress_interval_trees: int = Field(ge=0)
+    mlp_hidden_layer_size: int = Field(gt=0)
+    mlp_max_iter: int = Field(gt=0)
+    mlp_validation_fraction: float = Field(gt=0.0, lt=1.0)
+    mlp_tol: float = Field(gt=0.0)
+    mlp_n_iter_no_change: int = Field(gt=0)
 
 
 class EvaluationSettings(StrictConfigModel):
     outer_split: Literal["leave_one_participant_out"]
-    model_selection: Literal["fixed_config_no_inner_folds"]
+    model_selection: Literal["fixed_config_with_optional_inner_early_stopping"]
+    classifier_backends: list[Literal["random_forest", "mlp"]] = Field(min_length=1)
     gap_simulation_error_percentile: int = Field(gt=0, le=100)
     progress_log_enabled: bool
+
+    @model_validator(mode="after")
+    def validate_classifier_backends(self) -> EvaluationSettings:
+        if len(set(self.classifier_backends)) != len(self.classifier_backends):
+            raise ValueError("classifier_backends must not contain duplicates")
+        return self
 
 
 class PipelineConfig(StrictConfigModel):

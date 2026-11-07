@@ -3,6 +3,7 @@
 from accelerometer_pipeline.estimators.registry import (
 	FEATURE_COLUMNS,
 	ActivityEstimator,
+	MLPActivityEstimator,
 	RandomForestActivityEstimator,
 	create_estimator,
 	fit_eligible_epochs,
@@ -13,6 +14,7 @@ from accelerometer_pipeline.estimators.registry import (
 __all__ = [
 	"FEATURE_COLUMNS",
 	"ActivityEstimator",
+	"MLPActivityEstimator",
 	"RandomForestActivityEstimator",
 	"create_estimator",
 	"fit_eligible_epochs",

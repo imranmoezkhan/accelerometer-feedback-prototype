@@ -210,7 +210,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         started_at = datetime.now().astimezone()
         run_id = started_at.strftime("%Y%m%d_%H%M%S_%f")
-        run_dir = arguments.output_dir / f"{run_id}_{pipeline.estimator.n_estimators}trees"
+        backend_suffix = "_".join(pipeline.evaluation.classifier_backends)
+        run_dir = arguments.output_dir / f"{run_id}_{backend_suffix}"
         progress_path = run_dir / "validation_progress.log"
         metadata_path = run_dir / "run_metadata.json"
         run_dir.mkdir(parents=True, exist_ok=False)
@@ -225,9 +226,22 @@ def main(argv: Sequence[str] | None = None) -> int:
                 arguments.pipeline_config.read_bytes()
             ).hexdigest(),
             "estimator_backend": pipeline.estimator.backend,
+            "classifier_backends": pipeline.evaluation.classifier_backends,
+            "random_seed": pipeline.estimator.random_seed,
+            "class_weight": pipeline.estimator.class_weight,
             "n_estimators": pipeline.estimator.n_estimators,
             "training_progress_interval_trees": pipeline.estimator.training_progress_interval_trees,
             "model_selection": pipeline.evaluation.model_selection,
+            "mlp_settings": {
+                "hidden_layer_size": pipeline.estimator.mlp_hidden_layer_size,
+                "max_iter": pipeline.estimator.mlp_max_iter,
+                "validation_fraction": pipeline.estimator.mlp_validation_fraction,
+                "tol": pipeline.estimator.mlp_tol,
+                "n_iter_no_change": pipeline.estimator.mlp_n_iter_no_change,
+                "activation": "relu",
+                "solver": "adam",
+                "early_stopping_metric": "validation_accuracy",
+            },
         }
 
         def write_metadata() -> None:
@@ -279,7 +293,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     "participants": int(folds["participant_id"].nunique()),
                     "model_fold_rows": len(folds),
                     "simulated_gap_blocks": int(scored_blocks),
-                    "n_estimators": pipeline.estimator.n_estimators,
+                    "classifier_backends": pipeline.evaluation.classifier_backends,
                     "output_dir": str(run_dir),
                     "progress_log": str(progress_path) if progress_callback else None,
                 },
@@ -298,7 +312,13 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         started_at = datetime.now().astimezone()
         run_id = started_at.strftime("%Y%m%d_%H%M%S_%f")
-        run_dir = arguments.output_dir / f"{run_id}_{pipeline.estimator.n_estimators}trees"
+        estimator_backend = pipeline.estimator.backend
+        run_suffix = (
+            f"{pipeline.estimator.n_estimators}trees"
+            if estimator_backend == "random_forest"
+            else estimator_backend
+        )
+        run_dir = arguments.output_dir / f"{run_id}_{run_suffix}"
         progress_path = run_dir / "export_progress.log"
         metadata_path = run_dir / "run_metadata.json"
         run_dir.mkdir(parents=True, exist_ok=False)
@@ -312,10 +332,30 @@ def main(argv: Sequence[str] | None = None) -> int:
             "pipeline_config_sha256": hashlib.sha256(
                 arguments.pipeline_config.read_bytes()
             ).hexdigest(),
-            "estimator_backend": pipeline.estimator.backend,
-            "n_estimators": pipeline.estimator.n_estimators,
-            "training_progress_interval_trees": pipeline.estimator.training_progress_interval_trees,
+            "estimator_backend": estimator_backend,
+            "random_seed": pipeline.estimator.random_seed,
+            "class_weight": pipeline.estimator.class_weight,
         }
+        if estimator_backend == "random_forest":
+            metadata.update(
+                {
+                    "n_estimators": pipeline.estimator.n_estimators,
+                    "training_progress_interval_trees": (
+                        pipeline.estimator.training_progress_interval_trees
+                    ),
+                }
+            )
+        elif estimator_backend == "mlp":
+            metadata["mlp_settings"] = {
+                "hidden_layer_size": pipeline.estimator.mlp_hidden_layer_size,
+                "max_iter": pipeline.estimator.mlp_max_iter,
+                "validation_fraction": pipeline.estimator.mlp_validation_fraction,
+                "tol": pipeline.estimator.mlp_tol,
+                "n_iter_no_change": pipeline.estimator.mlp_n_iter_no_change,
+                "activation": "relu",
+                "solver": "adam",
+                "early_stopping_metric": "validation_accuracy",
+            }
 
         def write_metadata() -> None:
             metadata_path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
@@ -351,6 +391,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "participants": result["participants"],
                 "documents": result["documents"],
                 "estimator": result["estimator"],
+                "estimator_training": result["estimator_training"],
             }
         )
         write_metadata()

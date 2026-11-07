@@ -126,6 +126,9 @@ def run_activity_day_export(
     )
     fit_eligible_epochs(estimator, all_epochs)
     estimator_metadata = estimator.metadata
+    estimator_training_metadata = getattr(
+        estimator, "training_metadata", estimator_metadata
+    )
     output_path.mkdir(parents=True, exist_ok=True)
     exported_paths: list[Path] = []
 
@@ -151,4 +154,5 @@ def run_activity_day_export(
         "documents": len(exported_paths),
         "paths": [str(path) for path in exported_paths],
         "estimator": estimator_metadata,
+        "estimator_training": estimator_training_metadata,
     }
