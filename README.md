@@ -94,7 +94,7 @@ Run the configured SD_VM parameter grid one participant at a time:
 accelerometer-pipeline nonwear-sensitivity --input-dir Data --output-csv reports/nonwear_sensitivity_by_participant.csv --pipeline-config configs/pipeline.yaml
 ```
 
-The report compares the configured VM-SD thresholds and consecutive durations. Results are sensitivity summaries, not wear/non-wear accuracy; the supplied labels are not wear-status ground truth.
+The report compares the configured VM-SD thresholds and consecutive durations. Results are sensitivity summaries, not wear/non-wear accuracy; the supplied labels are not wear-status ground truth. VM-SD algorithm taken from paper: "Non-wear or sleep? Evaluation of five non-wear detection algorithms for raw accelerometer data" by Matthew Ahmadi et al (2019).
 Paper-setting findings are summarized in `reports/nonwear_sensitivity_summary.md`.
 
 ## Validation
