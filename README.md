@@ -151,7 +151,3 @@ python -m pytest
 ```
 
 Validation tables/figures and methods/caveats are delivered under `reports/`. App screenshots or an optional screen recording of at most two minutes are placed under `artifacts/demo/`.
-
-## Data and Sharing
-
-Use only the supplied dataset. The authorized private snapshot may contain `Data/P001.parquet` through `P010.parquet` so reviewers can reproduce the run. Do not make the repository public or share it outside the recruitment process before it ends. Do not copy the task-provided root `README-task.md`, recruitment documents, or source paper PDF into the repository. Follow the task's confidentiality restriction.
