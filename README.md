@@ -1,6 +1,15 @@
 # Accelerometer Feedback Prototype
 
-This README is the runnable-project guide. The task-provided data description is preserved as the root `README-task.md`; follow its sharing restriction.
+This is an app developed as a pre-interview task for a position at Monash University. It is a digital tool designed to provide feedback to users wearing wrist accelerometers about their physical activity during the day. The dataset is public and provided by Monash University.
+
+There are 3 parts to the software:
+1. A data pre-processing pipeline that ingests and cleans the raw accelerometer measurements from Parquet files.
+2. A classifier component that detects various activity states from the measurements including non-wear, sleep detection, and activity-level detection (sedentary, moderate-to-vigorous, etc) and prepares a user JSON file for the user's day. Two classifiers were developed and tested: a small random forest classifier and a neural network classifier. The results of the classifier validation are also provided in the repository. The architecture allows swapping between classifiers using a config.
+3. A GUI app that displays the activity metrics to the user and has a chatbot to answer simple questions about the day.
+
+A video demonstration of the GUI app can be found here: https://drive.google.com/file/d/1kZeAmhQXyJxkF3DTyt3NcVRLLh15bjxe/view?usp=sharing
+
+The interview process allowed for 8 hours to complete this task with the assistance of AI coding agents. Github copilot was used.
 
 ## Prerequisites
 
