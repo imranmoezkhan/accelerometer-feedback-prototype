@@ -19,7 +19,7 @@ The interview process allowed for 8 hours to complete this task with the assista
 - Ollama for local chatbot inference; no paid API or API key is used
 - The authorized task dataset placed locally under `Data/` as `P001.parquet` through `P010.parquet`
 
-The data owner confirms these public research data may be used for the task. At the user's request, the Parquet files are included in the private reviewer snapshot so reviewers can rerun the pipeline. Keep that repository private until the recruitment process is complete. The task-provided root `README-task.md`, recruitment documents, and source paper PDF are excluded.
+The data owner confirms these public research data may be used for the task.
 
 ## Quick Start: Parquet to App
 
